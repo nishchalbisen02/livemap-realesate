@@ -1,0 +1,4919 @@
+{
+  "slug": "haathi-greens",
+  "name": "Haathi Greens",
+  "developer": "Demo Developers Pvt. Ltd.",
+  "location": "Bhouri, Neelbad, Bhopal (M.P.)",
+  "rera": "RERA/GGM/2025/DEMO-0142",
+  "tagline": "Premium gated plots with a 12,000 sqft clubhouse",
+  "viewBox": [
+    0,
+    0,
+    1200,
+    800
+  ],
+  "geo": {
+    "origin": {
+      "lat": 23.2546,
+      "lng": 77.3168
+    },
+    "rotationDeg": -12,
+    "scale": 1
+  },
+  "zones": [
+    {
+      "id": "A",
+      "name": "Emerald Block",
+      "color": "#10b981"
+    },
+    {
+      "id": "B",
+      "name": "Sapphire Block",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "C",
+      "name": "Coral Block",
+      "color": "#f43f5e"
+    },
+    {
+      "id": "D",
+      "name": "Amber Block",
+      "color": "#f59e0b"
+    }
+  ],
+  "plots": [
+    {
+      "id": "A-1",
+      "zone": "A",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2234,
+      "highlights": [
+        "Corner Plot",
+        "Road Facing"
+      ],
+      "points": [
+        80,
+        80,
+        110,
+        80,
+        110,
+        130,
+        80,
+        130
+      ]
+    },
+    {
+      "id": "A-2",
+      "zone": "A",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1943,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        110,
+        80,
+        140,
+        80,
+        140,
+        130,
+        110,
+        130
+      ]
+    },
+    {
+      "id": "A-3",
+      "zone": "A",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1943,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        140,
+        80,
+        170,
+        80,
+        170,
+        130,
+        140,
+        130
+      ]
+    },
+    {
+      "id": "A-4",
+      "zone": "A",
+      "status": "booked",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1943,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        170,
+        80,
+        200,
+        80,
+        200,
+        130,
+        170,
+        130
+      ]
+    },
+    {
+      "id": "A-5",
+      "zone": "A",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1943,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        200,
+        80,
+        230,
+        80,
+        230,
+        130,
+        200,
+        130
+      ]
+    },
+    {
+      "id": "A-6",
+      "zone": "A",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1943,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        230,
+        80,
+        260,
+        80,
+        260,
+        130,
+        230,
+        130
+      ]
+    },
+    {
+      "id": "A-7",
+      "zone": "A",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1943,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        260,
+        80,
+        290,
+        80,
+        290,
+        130,
+        260,
+        130
+      ]
+    },
+    {
+      "id": "A-8",
+      "zone": "A",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1943,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        290,
+        80,
+        320,
+        80,
+        320,
+        130,
+        290,
+        130
+      ]
+    },
+    {
+      "id": "A-9",
+      "zone": "A",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1943,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        320,
+        80,
+        350,
+        80,
+        350,
+        130,
+        320,
+        130
+      ]
+    },
+    {
+      "id": "A-10",
+      "zone": "A",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1943,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        350,
+        80,
+        380,
+        80,
+        380,
+        130,
+        350,
+        130
+      ]
+    },
+    {
+      "id": "A-11",
+      "zone": "A",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1943,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        380,
+        80,
+        410,
+        80,
+        410,
+        130,
+        380,
+        130
+      ]
+    },
+    {
+      "id": "A-12",
+      "zone": "A",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1943,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        410,
+        80,
+        440,
+        80,
+        440,
+        130,
+        410,
+        130
+      ]
+    },
+    {
+      "id": "A-13",
+      "zone": "A",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1943,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        440,
+        80,
+        470,
+        80,
+        470,
+        130,
+        440,
+        130
+      ]
+    },
+    {
+      "id": "A-14",
+      "zone": "A",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1943,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        470,
+        80,
+        500,
+        80,
+        500,
+        130,
+        470,
+        130
+      ]
+    },
+    {
+      "id": "A-15",
+      "zone": "A",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1943,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        500,
+        80,
+        530,
+        80,
+        530,
+        130,
+        500,
+        130
+      ]
+    },
+    {
+      "id": "A-16",
+      "zone": "A",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2234,
+      "highlights": [
+        "Corner Plot",
+        "Road Facing"
+      ],
+      "points": [
+        530,
+        80,
+        560,
+        80,
+        560,
+        130,
+        530,
+        130
+      ]
+    },
+    {
+      "id": "A-17",
+      "zone": "A",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 2128,
+      "highlights": [
+        "Corner Plot"
+      ],
+      "points": [
+        80,
+        130,
+        110,
+        130,
+        110,
+        180,
+        80,
+        180
+      ]
+    },
+    {
+      "id": "A-18",
+      "zone": "A",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1850,
+      "highlights": [],
+      "points": [
+        110,
+        130,
+        140,
+        130,
+        140,
+        180,
+        110,
+        180
+      ]
+    },
+    {
+      "id": "A-19",
+      "zone": "A",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1850,
+      "highlights": [],
+      "points": [
+        140,
+        130,
+        170,
+        130,
+        170,
+        180,
+        140,
+        180
+      ]
+    },
+    {
+      "id": "A-20",
+      "zone": "A",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1850,
+      "highlights": [],
+      "points": [
+        170,
+        130,
+        200,
+        130,
+        200,
+        180,
+        170,
+        180
+      ]
+    },
+    {
+      "id": "A-21",
+      "zone": "A",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1850,
+      "highlights": [],
+      "points": [
+        200,
+        130,
+        230,
+        130,
+        230,
+        180,
+        200,
+        180
+      ]
+    },
+    {
+      "id": "A-22",
+      "zone": "A",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1850,
+      "highlights": [],
+      "points": [
+        230,
+        130,
+        260,
+        130,
+        260,
+        180,
+        230,
+        180
+      ]
+    },
+    {
+      "id": "A-23",
+      "zone": "A",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1850,
+      "highlights": [],
+      "points": [
+        260,
+        130,
+        290,
+        130,
+        290,
+        180,
+        260,
+        180
+      ]
+    },
+    {
+      "id": "A-24",
+      "zone": "A",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1850,
+      "highlights": [],
+      "points": [
+        290,
+        130,
+        320,
+        130,
+        320,
+        180,
+        290,
+        180
+      ]
+    },
+    {
+      "id": "A-25",
+      "zone": "A",
+      "status": "booked",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1850,
+      "highlights": [],
+      "points": [
+        320,
+        130,
+        350,
+        130,
+        350,
+        180,
+        320,
+        180
+      ]
+    },
+    {
+      "id": "A-26",
+      "zone": "A",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1850,
+      "highlights": [],
+      "points": [
+        350,
+        130,
+        380,
+        130,
+        380,
+        180,
+        350,
+        180
+      ]
+    },
+    {
+      "id": "A-27",
+      "zone": "A",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1850,
+      "highlights": [],
+      "points": [
+        380,
+        130,
+        410,
+        130,
+        410,
+        180,
+        380,
+        180
+      ]
+    },
+    {
+      "id": "A-28",
+      "zone": "A",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1850,
+      "highlights": [],
+      "points": [
+        410,
+        130,
+        440,
+        130,
+        440,
+        180,
+        410,
+        180
+      ]
+    },
+    {
+      "id": "A-29",
+      "zone": "A",
+      "status": "booked",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1850,
+      "highlights": [],
+      "points": [
+        440,
+        130,
+        470,
+        130,
+        470,
+        180,
+        440,
+        180
+      ]
+    },
+    {
+      "id": "A-30",
+      "zone": "A",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1850,
+      "highlights": [],
+      "points": [
+        470,
+        130,
+        500,
+        130,
+        500,
+        180,
+        470,
+        180
+      ]
+    },
+    {
+      "id": "A-31",
+      "zone": "A",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1850,
+      "highlights": [],
+      "points": [
+        500,
+        130,
+        530,
+        130,
+        530,
+        180,
+        500,
+        180
+      ]
+    },
+    {
+      "id": "A-32",
+      "zone": "A",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 2128,
+      "highlights": [
+        "Corner Plot"
+      ],
+      "points": [
+        530,
+        130,
+        560,
+        130,
+        560,
+        180,
+        530,
+        180
+      ]
+    },
+    {
+      "id": "A-33",
+      "zone": "A",
+      "status": "booked",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2149,
+      "highlights": [
+        "Corner Plot",
+        "Road Facing"
+      ],
+      "points": [
+        80,
+        220,
+        110,
+        220,
+        110,
+        270,
+        80,
+        270
+      ]
+    },
+    {
+      "id": "A-34",
+      "zone": "A",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1869,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        110,
+        220,
+        140,
+        220,
+        140,
+        270,
+        110,
+        270
+      ]
+    },
+    {
+      "id": "A-35",
+      "zone": "A",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1869,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        140,
+        220,
+        170,
+        220,
+        170,
+        270,
+        140,
+        270
+      ]
+    },
+    {
+      "id": "A-36",
+      "zone": "A",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1869,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        170,
+        220,
+        200,
+        220,
+        200,
+        270,
+        170,
+        270
+      ]
+    },
+    {
+      "id": "A-37",
+      "zone": "A",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1869,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        200,
+        220,
+        230,
+        220,
+        230,
+        270,
+        200,
+        270
+      ]
+    },
+    {
+      "id": "A-38",
+      "zone": "A",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1869,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        230,
+        220,
+        260,
+        220,
+        260,
+        270,
+        230,
+        270
+      ]
+    },
+    {
+      "id": "A-39",
+      "zone": "A",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1869,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        260,
+        220,
+        290,
+        220,
+        290,
+        270,
+        260,
+        270
+      ]
+    },
+    {
+      "id": "A-40",
+      "zone": "A",
+      "status": "booked",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1869,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        290,
+        220,
+        320,
+        220,
+        320,
+        270,
+        290,
+        270
+      ]
+    },
+    {
+      "id": "A-41",
+      "zone": "A",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1869,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        320,
+        220,
+        350,
+        220,
+        350,
+        270,
+        320,
+        270
+      ]
+    },
+    {
+      "id": "A-42",
+      "zone": "A",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1869,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        350,
+        220,
+        380,
+        220,
+        380,
+        270,
+        350,
+        270
+      ]
+    },
+    {
+      "id": "A-43",
+      "zone": "A",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1869,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        380,
+        220,
+        410,
+        220,
+        410,
+        270,
+        380,
+        270
+      ]
+    },
+    {
+      "id": "A-44",
+      "zone": "A",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1869,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        410,
+        220,
+        440,
+        220,
+        440,
+        270,
+        410,
+        270
+      ]
+    },
+    {
+      "id": "A-45",
+      "zone": "A",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1869,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        440,
+        220,
+        470,
+        220,
+        470,
+        270,
+        440,
+        270
+      ]
+    },
+    {
+      "id": "A-46",
+      "zone": "A",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1869,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        470,
+        220,
+        500,
+        220,
+        500,
+        270,
+        470,
+        270
+      ]
+    },
+    {
+      "id": "A-47",
+      "zone": "A",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1869,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        500,
+        220,
+        530,
+        220,
+        530,
+        270,
+        500,
+        270
+      ]
+    },
+    {
+      "id": "A-48",
+      "zone": "A",
+      "status": "booked",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2149,
+      "highlights": [
+        "Corner Plot",
+        "Road Facing"
+      ],
+      "points": [
+        530,
+        220,
+        560,
+        220,
+        560,
+        270,
+        530,
+        270
+      ]
+    },
+    {
+      "id": "A-49",
+      "zone": "A",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 2047,
+      "highlights": [
+        "Corner Plot"
+      ],
+      "points": [
+        80,
+        270,
+        110,
+        270,
+        110,
+        320,
+        80,
+        320
+      ]
+    },
+    {
+      "id": "A-50",
+      "zone": "A",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1780,
+      "highlights": [],
+      "points": [
+        110,
+        270,
+        140,
+        270,
+        140,
+        320,
+        110,
+        320
+      ]
+    },
+    {
+      "id": "A-51",
+      "zone": "A",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1780,
+      "highlights": [],
+      "points": [
+        140,
+        270,
+        170,
+        270,
+        170,
+        320,
+        140,
+        320
+      ]
+    },
+    {
+      "id": "A-52",
+      "zone": "A",
+      "status": "booked",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1780,
+      "highlights": [],
+      "points": [
+        170,
+        270,
+        200,
+        270,
+        200,
+        320,
+        170,
+        320
+      ]
+    },
+    {
+      "id": "A-53",
+      "zone": "A",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1780,
+      "highlights": [],
+      "points": [
+        200,
+        270,
+        230,
+        270,
+        230,
+        320,
+        200,
+        320
+      ]
+    },
+    {
+      "id": "A-54",
+      "zone": "A",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1780,
+      "highlights": [],
+      "points": [
+        230,
+        270,
+        260,
+        270,
+        260,
+        320,
+        230,
+        320
+      ]
+    },
+    {
+      "id": "A-55",
+      "zone": "A",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1780,
+      "highlights": [],
+      "points": [
+        260,
+        270,
+        290,
+        270,
+        290,
+        320,
+        260,
+        320
+      ]
+    },
+    {
+      "id": "A-56",
+      "zone": "A",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1780,
+      "highlights": [],
+      "points": [
+        290,
+        270,
+        320,
+        270,
+        320,
+        320,
+        290,
+        320
+      ]
+    },
+    {
+      "id": "A-57",
+      "zone": "A",
+      "status": "booked",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1780,
+      "highlights": [],
+      "points": [
+        320,
+        270,
+        350,
+        270,
+        350,
+        320,
+        320,
+        320
+      ]
+    },
+    {
+      "id": "A-58",
+      "zone": "A",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1780,
+      "highlights": [],
+      "points": [
+        350,
+        270,
+        380,
+        270,
+        380,
+        320,
+        350,
+        320
+      ]
+    },
+    {
+      "id": "A-59",
+      "zone": "A",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1780,
+      "highlights": [],
+      "points": [
+        380,
+        270,
+        410,
+        270,
+        410,
+        320,
+        380,
+        320
+      ]
+    },
+    {
+      "id": "A-60",
+      "zone": "A",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1780,
+      "highlights": [],
+      "points": [
+        410,
+        270,
+        440,
+        270,
+        440,
+        320,
+        410,
+        320
+      ]
+    },
+    {
+      "id": "A-61",
+      "zone": "A",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1780,
+      "highlights": [],
+      "points": [
+        440,
+        270,
+        470,
+        270,
+        470,
+        320,
+        440,
+        320
+      ]
+    },
+    {
+      "id": "A-62",
+      "zone": "A",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1780,
+      "highlights": [],
+      "points": [
+        470,
+        270,
+        500,
+        270,
+        500,
+        320,
+        470,
+        320
+      ]
+    },
+    {
+      "id": "A-63",
+      "zone": "A",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1780,
+      "highlights": [],
+      "points": [
+        500,
+        270,
+        530,
+        270,
+        530,
+        320,
+        500,
+        320
+      ]
+    },
+    {
+      "id": "A-64",
+      "zone": "A",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 2047,
+      "highlights": [
+        "Corner Plot"
+      ],
+      "points": [
+        530,
+        270,
+        560,
+        270,
+        560,
+        320,
+        530,
+        320
+      ]
+    },
+    {
+      "id": "B-1",
+      "zone": "B",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2355,
+      "highlights": [
+        "Corner Plot",
+        "Road Facing"
+      ],
+      "points": [
+        640,
+        80,
+        670,
+        80,
+        670,
+        130,
+        640,
+        130
+      ]
+    },
+    {
+      "id": "B-2",
+      "zone": "B",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2048,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        670,
+        80,
+        700,
+        80,
+        700,
+        130,
+        670,
+        130
+      ]
+    },
+    {
+      "id": "B-3",
+      "zone": "B",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2048,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        700,
+        80,
+        730,
+        80,
+        730,
+        130,
+        700,
+        130
+      ]
+    },
+    {
+      "id": "B-4",
+      "zone": "B",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2048,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        730,
+        80,
+        760,
+        80,
+        760,
+        130,
+        730,
+        130
+      ]
+    },
+    {
+      "id": "B-5",
+      "zone": "B",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2048,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        760,
+        80,
+        790,
+        80,
+        790,
+        130,
+        760,
+        130
+      ]
+    },
+    {
+      "id": "B-6",
+      "zone": "B",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2048,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        790,
+        80,
+        820,
+        80,
+        820,
+        130,
+        790,
+        130
+      ]
+    },
+    {
+      "id": "B-7",
+      "zone": "B",
+      "status": "booked",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2048,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        820,
+        80,
+        850,
+        80,
+        850,
+        130,
+        820,
+        130
+      ]
+    },
+    {
+      "id": "B-8",
+      "zone": "B",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2048,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        850,
+        80,
+        880,
+        80,
+        880,
+        130,
+        850,
+        130
+      ]
+    },
+    {
+      "id": "B-9",
+      "zone": "B",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2048,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        880,
+        80,
+        910,
+        80,
+        910,
+        130,
+        880,
+        130
+      ]
+    },
+    {
+      "id": "B-10",
+      "zone": "B",
+      "status": "booked",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2048,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        910,
+        80,
+        940,
+        80,
+        940,
+        130,
+        910,
+        130
+      ]
+    },
+    {
+      "id": "B-11",
+      "zone": "B",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2048,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        940,
+        80,
+        970,
+        80,
+        970,
+        130,
+        940,
+        130
+      ]
+    },
+    {
+      "id": "B-12",
+      "zone": "B",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2048,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        970,
+        80,
+        1000,
+        80,
+        1000,
+        130,
+        970,
+        130
+      ]
+    },
+    {
+      "id": "B-13",
+      "zone": "B",
+      "status": "booked",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2048,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        1000,
+        80,
+        1030,
+        80,
+        1030,
+        130,
+        1000,
+        130
+      ]
+    },
+    {
+      "id": "B-14",
+      "zone": "B",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2048,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        1030,
+        80,
+        1060,
+        80,
+        1060,
+        130,
+        1030,
+        130
+      ]
+    },
+    {
+      "id": "B-15",
+      "zone": "B",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2048,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        1060,
+        80,
+        1090,
+        80,
+        1090,
+        130,
+        1060,
+        130
+      ]
+    },
+    {
+      "id": "B-16",
+      "zone": "B",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2355,
+      "highlights": [
+        "Corner Plot",
+        "Road Facing"
+      ],
+      "points": [
+        1090,
+        80,
+        1120,
+        80,
+        1120,
+        130,
+        1090,
+        130
+      ]
+    },
+    {
+      "id": "B-17",
+      "zone": "B",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 2243,
+      "highlights": [
+        "Corner Plot"
+      ],
+      "points": [
+        640,
+        130,
+        670,
+        130,
+        670,
+        180,
+        640,
+        180
+      ]
+    },
+    {
+      "id": "B-18",
+      "zone": "B",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1950,
+      "highlights": [],
+      "points": [
+        670,
+        130,
+        700,
+        130,
+        700,
+        180,
+        670,
+        180
+      ]
+    },
+    {
+      "id": "B-19",
+      "zone": "B",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1950,
+      "highlights": [],
+      "points": [
+        700,
+        130,
+        730,
+        130,
+        730,
+        180,
+        700,
+        180
+      ]
+    },
+    {
+      "id": "B-20",
+      "zone": "B",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1950,
+      "highlights": [],
+      "points": [
+        730,
+        130,
+        760,
+        130,
+        760,
+        180,
+        730,
+        180
+      ]
+    },
+    {
+      "id": "B-21",
+      "zone": "B",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1950,
+      "highlights": [],
+      "points": [
+        760,
+        130,
+        790,
+        130,
+        790,
+        180,
+        760,
+        180
+      ]
+    },
+    {
+      "id": "B-22",
+      "zone": "B",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1950,
+      "highlights": [],
+      "points": [
+        790,
+        130,
+        820,
+        130,
+        820,
+        180,
+        790,
+        180
+      ]
+    },
+    {
+      "id": "B-23",
+      "zone": "B",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1950,
+      "highlights": [],
+      "points": [
+        820,
+        130,
+        850,
+        130,
+        850,
+        180,
+        820,
+        180
+      ]
+    },
+    {
+      "id": "B-24",
+      "zone": "B",
+      "status": "booked",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1950,
+      "highlights": [],
+      "points": [
+        850,
+        130,
+        880,
+        130,
+        880,
+        180,
+        850,
+        180
+      ]
+    },
+    {
+      "id": "B-25",
+      "zone": "B",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1950,
+      "highlights": [],
+      "points": [
+        880,
+        130,
+        910,
+        130,
+        910,
+        180,
+        880,
+        180
+      ]
+    },
+    {
+      "id": "B-26",
+      "zone": "B",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1950,
+      "highlights": [],
+      "points": [
+        910,
+        130,
+        940,
+        130,
+        940,
+        180,
+        910,
+        180
+      ]
+    },
+    {
+      "id": "B-27",
+      "zone": "B",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1950,
+      "highlights": [],
+      "points": [
+        940,
+        130,
+        970,
+        130,
+        970,
+        180,
+        940,
+        180
+      ]
+    },
+    {
+      "id": "B-28",
+      "zone": "B",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1950,
+      "highlights": [],
+      "points": [
+        970,
+        130,
+        1000,
+        130,
+        1000,
+        180,
+        970,
+        180
+      ]
+    },
+    {
+      "id": "B-29",
+      "zone": "B",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1950,
+      "highlights": [],
+      "points": [
+        1000,
+        130,
+        1030,
+        130,
+        1030,
+        180,
+        1000,
+        180
+      ]
+    },
+    {
+      "id": "B-30",
+      "zone": "B",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1950,
+      "highlights": [],
+      "points": [
+        1030,
+        130,
+        1060,
+        130,
+        1060,
+        180,
+        1030,
+        180
+      ]
+    },
+    {
+      "id": "B-31",
+      "zone": "B",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1950,
+      "highlights": [],
+      "points": [
+        1060,
+        130,
+        1090,
+        130,
+        1090,
+        180,
+        1060,
+        180
+      ]
+    },
+    {
+      "id": "B-32",
+      "zone": "B",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 2243,
+      "highlights": [
+        "Corner Plot"
+      ],
+      "points": [
+        1090,
+        130,
+        1120,
+        130,
+        1120,
+        180,
+        1090,
+        180
+      ]
+    },
+    {
+      "id": "B-33",
+      "zone": "B",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2790,
+      "highlights": [
+        "Corner Plot",
+        "Road Facing",
+        "Club Facing"
+      ],
+      "points": [
+        920,
+        220,
+        950,
+        220,
+        950,
+        270,
+        920,
+        270
+      ]
+    },
+    {
+      "id": "B-34",
+      "zone": "B",
+      "status": "booked",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2205,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        950,
+        220,
+        980,
+        220,
+        980,
+        270,
+        950,
+        270
+      ]
+    },
+    {
+      "id": "B-35",
+      "zone": "B",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2205,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        980,
+        220,
+        1010,
+        220,
+        1010,
+        270,
+        980,
+        270
+      ]
+    },
+    {
+      "id": "B-36",
+      "zone": "B",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2205,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        1010,
+        220,
+        1040,
+        220,
+        1040,
+        270,
+        1010,
+        270
+      ]
+    },
+    {
+      "id": "B-37",
+      "zone": "B",
+      "status": "booked",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2205,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        1040,
+        220,
+        1070,
+        220,
+        1070,
+        270,
+        1040,
+        270
+      ]
+    },
+    {
+      "id": "B-38",
+      "zone": "B",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2205,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        1070,
+        220,
+        1100,
+        220,
+        1100,
+        270,
+        1070,
+        270
+      ]
+    },
+    {
+      "id": "B-39",
+      "zone": "B",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2536,
+      "highlights": [
+        "Corner Plot",
+        "Road Facing"
+      ],
+      "points": [
+        1100,
+        220,
+        1130,
+        220,
+        1130,
+        270,
+        1100,
+        270
+      ]
+    },
+    {
+      "id": "B-40",
+      "zone": "B",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 2657,
+      "highlights": [
+        "Corner Plot",
+        "Club Facing"
+      ],
+      "points": [
+        920,
+        270,
+        950,
+        270,
+        950,
+        320,
+        920,
+        320
+      ]
+    },
+    {
+      "id": "B-41",
+      "zone": "B",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 2100,
+      "highlights": [],
+      "points": [
+        950,
+        270,
+        980,
+        270,
+        980,
+        320,
+        950,
+        320
+      ]
+    },
+    {
+      "id": "B-42",
+      "zone": "B",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 2100,
+      "highlights": [],
+      "points": [
+        980,
+        270,
+        1010,
+        270,
+        1010,
+        320,
+        980,
+        320
+      ]
+    },
+    {
+      "id": "B-43",
+      "zone": "B",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 2100,
+      "highlights": [],
+      "points": [
+        1010,
+        270,
+        1040,
+        270,
+        1040,
+        320,
+        1010,
+        320
+      ]
+    },
+    {
+      "id": "B-44",
+      "zone": "B",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 2100,
+      "highlights": [],
+      "points": [
+        1040,
+        270,
+        1070,
+        270,
+        1070,
+        320,
+        1040,
+        320
+      ]
+    },
+    {
+      "id": "B-45",
+      "zone": "B",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 2100,
+      "highlights": [],
+      "points": [
+        1070,
+        270,
+        1100,
+        270,
+        1100,
+        320,
+        1070,
+        320
+      ]
+    },
+    {
+      "id": "B-46",
+      "zone": "B",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 2415,
+      "highlights": [
+        "Corner Plot"
+      ],
+      "points": [
+        1100,
+        270,
+        1130,
+        270,
+        1130,
+        320,
+        1100,
+        320
+      ]
+    },
+    {
+      "id": "C-1",
+      "zone": "C",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2077,
+      "highlights": [
+        "Corner Plot",
+        "Road Facing"
+      ],
+      "points": [
+        80,
+        460,
+        110,
+        460,
+        110,
+        510,
+        80,
+        510
+      ]
+    },
+    {
+      "id": "C-2",
+      "zone": "C",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1806,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        110,
+        460,
+        140,
+        460,
+        140,
+        510,
+        110,
+        510
+      ]
+    },
+    {
+      "id": "C-3",
+      "zone": "C",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1806,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        140,
+        460,
+        170,
+        460,
+        170,
+        510,
+        140,
+        510
+      ]
+    },
+    {
+      "id": "C-4",
+      "zone": "C",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1806,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        170,
+        460,
+        200,
+        460,
+        200,
+        510,
+        170,
+        510
+      ]
+    },
+    {
+      "id": "C-5",
+      "zone": "C",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1806,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        200,
+        460,
+        230,
+        460,
+        230,
+        510,
+        200,
+        510
+      ]
+    },
+    {
+      "id": "C-6",
+      "zone": "C",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1806,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        230,
+        460,
+        260,
+        460,
+        260,
+        510,
+        230,
+        510
+      ]
+    },
+    {
+      "id": "C-7",
+      "zone": "C",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1806,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        260,
+        460,
+        290,
+        460,
+        290,
+        510,
+        260,
+        510
+      ]
+    },
+    {
+      "id": "C-8",
+      "zone": "C",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1806,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        290,
+        460,
+        320,
+        460,
+        320,
+        510,
+        290,
+        510
+      ]
+    },
+    {
+      "id": "C-9",
+      "zone": "C",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1806,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        320,
+        460,
+        350,
+        460,
+        350,
+        510,
+        320,
+        510
+      ]
+    },
+    {
+      "id": "C-10",
+      "zone": "C",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1806,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        350,
+        460,
+        380,
+        460,
+        380,
+        510,
+        350,
+        510
+      ]
+    },
+    {
+      "id": "C-11",
+      "zone": "C",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1806,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        380,
+        460,
+        410,
+        460,
+        410,
+        510,
+        380,
+        510
+      ]
+    },
+    {
+      "id": "C-12",
+      "zone": "C",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1806,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        410,
+        460,
+        440,
+        460,
+        440,
+        510,
+        410,
+        510
+      ]
+    },
+    {
+      "id": "C-13",
+      "zone": "C",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1806,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        440,
+        460,
+        470,
+        460,
+        470,
+        510,
+        440,
+        510
+      ]
+    },
+    {
+      "id": "C-14",
+      "zone": "C",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1806,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        470,
+        460,
+        500,
+        460,
+        500,
+        510,
+        470,
+        510
+      ]
+    },
+    {
+      "id": "C-15",
+      "zone": "C",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1806,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        500,
+        460,
+        530,
+        460,
+        530,
+        510,
+        500,
+        510
+      ]
+    },
+    {
+      "id": "C-16",
+      "zone": "C",
+      "status": "booked",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2077,
+      "highlights": [
+        "Corner Plot",
+        "Road Facing"
+      ],
+      "points": [
+        530,
+        460,
+        560,
+        460,
+        560,
+        510,
+        530,
+        510
+      ]
+    },
+    {
+      "id": "C-17",
+      "zone": "C",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1978,
+      "highlights": [
+        "Corner Plot"
+      ],
+      "points": [
+        80,
+        510,
+        110,
+        510,
+        110,
+        560,
+        80,
+        560
+      ]
+    },
+    {
+      "id": "C-18",
+      "zone": "C",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1720,
+      "highlights": [],
+      "points": [
+        110,
+        510,
+        140,
+        510,
+        140,
+        560,
+        110,
+        560
+      ]
+    },
+    {
+      "id": "C-19",
+      "zone": "C",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1720,
+      "highlights": [],
+      "points": [
+        140,
+        510,
+        170,
+        510,
+        170,
+        560,
+        140,
+        560
+      ]
+    },
+    {
+      "id": "C-20",
+      "zone": "C",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1720,
+      "highlights": [],
+      "points": [
+        170,
+        510,
+        200,
+        510,
+        200,
+        560,
+        170,
+        560
+      ]
+    },
+    {
+      "id": "C-21",
+      "zone": "C",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1720,
+      "highlights": [],
+      "points": [
+        200,
+        510,
+        230,
+        510,
+        230,
+        560,
+        200,
+        560
+      ]
+    },
+    {
+      "id": "C-22",
+      "zone": "C",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1720,
+      "highlights": [],
+      "points": [
+        230,
+        510,
+        260,
+        510,
+        260,
+        560,
+        230,
+        560
+      ]
+    },
+    {
+      "id": "C-23",
+      "zone": "C",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1720,
+      "highlights": [],
+      "points": [
+        260,
+        510,
+        290,
+        510,
+        290,
+        560,
+        260,
+        560
+      ]
+    },
+    {
+      "id": "C-24",
+      "zone": "C",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1720,
+      "highlights": [],
+      "points": [
+        290,
+        510,
+        320,
+        510,
+        320,
+        560,
+        290,
+        560
+      ]
+    },
+    {
+      "id": "C-25",
+      "zone": "C",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1720,
+      "highlights": [],
+      "points": [
+        320,
+        510,
+        350,
+        510,
+        350,
+        560,
+        320,
+        560
+      ]
+    },
+    {
+      "id": "C-26",
+      "zone": "C",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1720,
+      "highlights": [],
+      "points": [
+        350,
+        510,
+        380,
+        510,
+        380,
+        560,
+        350,
+        560
+      ]
+    },
+    {
+      "id": "C-27",
+      "zone": "C",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1720,
+      "highlights": [],
+      "points": [
+        380,
+        510,
+        410,
+        510,
+        410,
+        560,
+        380,
+        560
+      ]
+    },
+    {
+      "id": "C-28",
+      "zone": "C",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1720,
+      "highlights": [],
+      "points": [
+        410,
+        510,
+        440,
+        510,
+        440,
+        560,
+        410,
+        560
+      ]
+    },
+    {
+      "id": "C-29",
+      "zone": "C",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1720,
+      "highlights": [],
+      "points": [
+        440,
+        510,
+        470,
+        510,
+        470,
+        560,
+        440,
+        560
+      ]
+    },
+    {
+      "id": "C-30",
+      "zone": "C",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1720,
+      "highlights": [],
+      "points": [
+        470,
+        510,
+        500,
+        510,
+        500,
+        560,
+        470,
+        560
+      ]
+    },
+    {
+      "id": "C-31",
+      "zone": "C",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1720,
+      "highlights": [],
+      "points": [
+        500,
+        510,
+        530,
+        510,
+        530,
+        560,
+        500,
+        560
+      ]
+    },
+    {
+      "id": "C-32",
+      "zone": "C",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1978,
+      "highlights": [
+        "Corner Plot"
+      ],
+      "points": [
+        530,
+        510,
+        560,
+        510,
+        560,
+        560,
+        530,
+        560
+      ]
+    },
+    {
+      "id": "C-33",
+      "zone": "C",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2497,
+      "highlights": [
+        "Corner Plot",
+        "Road Facing",
+        "Park Facing"
+      ],
+      "points": [
+        320,
+        600,
+        350,
+        600,
+        350,
+        650,
+        320,
+        650
+      ]
+    },
+    {
+      "id": "C-34",
+      "zone": "C",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1974,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        350,
+        600,
+        380,
+        600,
+        380,
+        650,
+        350,
+        650
+      ]
+    },
+    {
+      "id": "C-35",
+      "zone": "C",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1974,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        380,
+        600,
+        410,
+        600,
+        410,
+        650,
+        380,
+        650
+      ]
+    },
+    {
+      "id": "C-36",
+      "zone": "C",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1974,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        410,
+        600,
+        440,
+        600,
+        440,
+        650,
+        410,
+        650
+      ]
+    },
+    {
+      "id": "C-37",
+      "zone": "C",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1974,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        440,
+        600,
+        470,
+        600,
+        470,
+        650,
+        440,
+        650
+      ]
+    },
+    {
+      "id": "C-38",
+      "zone": "C",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1974,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        470,
+        600,
+        500,
+        600,
+        500,
+        650,
+        470,
+        650
+      ]
+    },
+    {
+      "id": "C-39",
+      "zone": "C",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1974,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        500,
+        600,
+        530,
+        600,
+        530,
+        650,
+        500,
+        650
+      ]
+    },
+    {
+      "id": "C-40",
+      "zone": "C",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2270,
+      "highlights": [
+        "Corner Plot",
+        "Road Facing"
+      ],
+      "points": [
+        530,
+        600,
+        560,
+        600,
+        560,
+        650,
+        530,
+        650
+      ]
+    },
+    {
+      "id": "C-41",
+      "zone": "C",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 2378,
+      "highlights": [
+        "Corner Plot",
+        "Park Facing"
+      ],
+      "points": [
+        320,
+        650,
+        350,
+        650,
+        350,
+        700,
+        320,
+        700
+      ]
+    },
+    {
+      "id": "C-42",
+      "zone": "C",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1880,
+      "highlights": [],
+      "points": [
+        350,
+        650,
+        380,
+        650,
+        380,
+        700,
+        350,
+        700
+      ]
+    },
+    {
+      "id": "C-43",
+      "zone": "C",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1880,
+      "highlights": [],
+      "points": [
+        380,
+        650,
+        410,
+        650,
+        410,
+        700,
+        380,
+        700
+      ]
+    },
+    {
+      "id": "C-44",
+      "zone": "C",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1880,
+      "highlights": [],
+      "points": [
+        410,
+        650,
+        440,
+        650,
+        440,
+        700,
+        410,
+        700
+      ]
+    },
+    {
+      "id": "C-45",
+      "zone": "C",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1880,
+      "highlights": [],
+      "points": [
+        440,
+        650,
+        470,
+        650,
+        470,
+        700,
+        440,
+        700
+      ]
+    },
+    {
+      "id": "C-46",
+      "zone": "C",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1880,
+      "highlights": [],
+      "points": [
+        470,
+        650,
+        500,
+        650,
+        500,
+        700,
+        470,
+        700
+      ]
+    },
+    {
+      "id": "C-47",
+      "zone": "C",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1880,
+      "highlights": [],
+      "points": [
+        500,
+        650,
+        530,
+        650,
+        530,
+        700,
+        500,
+        700
+      ]
+    },
+    {
+      "id": "C-48",
+      "zone": "C",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 2162,
+      "highlights": [
+        "Corner Plot"
+      ],
+      "points": [
+        530,
+        650,
+        560,
+        650,
+        560,
+        700,
+        530,
+        700
+      ]
+    },
+    {
+      "id": "D-1",
+      "zone": "D",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2174,
+      "highlights": [
+        "Corner Plot",
+        "Road Facing"
+      ],
+      "points": [
+        640,
+        460,
+        670,
+        460,
+        670,
+        510,
+        640,
+        510
+      ]
+    },
+    {
+      "id": "D-2",
+      "zone": "D",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1890,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        670,
+        460,
+        700,
+        460,
+        700,
+        510,
+        670,
+        510
+      ]
+    },
+    {
+      "id": "D-3",
+      "zone": "D",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1890,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        700,
+        460,
+        730,
+        460,
+        730,
+        510,
+        700,
+        510
+      ]
+    },
+    {
+      "id": "D-4",
+      "zone": "D",
+      "status": "booked",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1890,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        730,
+        460,
+        760,
+        460,
+        760,
+        510,
+        730,
+        510
+      ]
+    },
+    {
+      "id": "D-5",
+      "zone": "D",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1890,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        760,
+        460,
+        790,
+        460,
+        790,
+        510,
+        760,
+        510
+      ]
+    },
+    {
+      "id": "D-6",
+      "zone": "D",
+      "status": "booked",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1890,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        790,
+        460,
+        820,
+        460,
+        820,
+        510,
+        790,
+        510
+      ]
+    },
+    {
+      "id": "D-7",
+      "zone": "D",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1890,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        820,
+        460,
+        850,
+        460,
+        850,
+        510,
+        820,
+        510
+      ]
+    },
+    {
+      "id": "D-8",
+      "zone": "D",
+      "status": "booked",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1890,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        850,
+        460,
+        880,
+        460,
+        880,
+        510,
+        850,
+        510
+      ]
+    },
+    {
+      "id": "D-9",
+      "zone": "D",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1890,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        880,
+        460,
+        910,
+        460,
+        910,
+        510,
+        880,
+        510
+      ]
+    },
+    {
+      "id": "D-10",
+      "zone": "D",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1890,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        910,
+        460,
+        940,
+        460,
+        940,
+        510,
+        910,
+        510
+      ]
+    },
+    {
+      "id": "D-11",
+      "zone": "D",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1890,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        940,
+        460,
+        970,
+        460,
+        970,
+        510,
+        940,
+        510
+      ]
+    },
+    {
+      "id": "D-12",
+      "zone": "D",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1890,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        970,
+        460,
+        1000,
+        460,
+        1000,
+        510,
+        970,
+        510
+      ]
+    },
+    {
+      "id": "D-13",
+      "zone": "D",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1890,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        1000,
+        460,
+        1030,
+        460,
+        1030,
+        510,
+        1000,
+        510
+      ]
+    },
+    {
+      "id": "D-14",
+      "zone": "D",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1890,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        1030,
+        460,
+        1060,
+        460,
+        1060,
+        510,
+        1030,
+        510
+      ]
+    },
+    {
+      "id": "D-15",
+      "zone": "D",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1890,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        1060,
+        460,
+        1090,
+        460,
+        1090,
+        510,
+        1060,
+        510
+      ]
+    },
+    {
+      "id": "D-16",
+      "zone": "D",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2174,
+      "highlights": [
+        "Corner Plot",
+        "Road Facing"
+      ],
+      "points": [
+        1090,
+        460,
+        1120,
+        460,
+        1120,
+        510,
+        1090,
+        510
+      ]
+    },
+    {
+      "id": "D-17",
+      "zone": "D",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 2070,
+      "highlights": [
+        "Corner Plot"
+      ],
+      "points": [
+        640,
+        510,
+        670,
+        510,
+        670,
+        560,
+        640,
+        560
+      ]
+    },
+    {
+      "id": "D-18",
+      "zone": "D",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1800,
+      "highlights": [],
+      "points": [
+        670,
+        510,
+        700,
+        510,
+        700,
+        560,
+        670,
+        560
+      ]
+    },
+    {
+      "id": "D-19",
+      "zone": "D",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1800,
+      "highlights": [],
+      "points": [
+        700,
+        510,
+        730,
+        510,
+        730,
+        560,
+        700,
+        560
+      ]
+    },
+    {
+      "id": "D-20",
+      "zone": "D",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1800,
+      "highlights": [],
+      "points": [
+        730,
+        510,
+        760,
+        510,
+        760,
+        560,
+        730,
+        560
+      ]
+    },
+    {
+      "id": "D-21",
+      "zone": "D",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1800,
+      "highlights": [],
+      "points": [
+        760,
+        510,
+        790,
+        510,
+        790,
+        560,
+        760,
+        560
+      ]
+    },
+    {
+      "id": "D-22",
+      "zone": "D",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1800,
+      "highlights": [],
+      "points": [
+        790,
+        510,
+        820,
+        510,
+        820,
+        560,
+        790,
+        560
+      ]
+    },
+    {
+      "id": "D-23",
+      "zone": "D",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1800,
+      "highlights": [],
+      "points": [
+        820,
+        510,
+        850,
+        510,
+        850,
+        560,
+        820,
+        560
+      ]
+    },
+    {
+      "id": "D-24",
+      "zone": "D",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1800,
+      "highlights": [],
+      "points": [
+        850,
+        510,
+        880,
+        510,
+        880,
+        560,
+        850,
+        560
+      ]
+    },
+    {
+      "id": "D-25",
+      "zone": "D",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1800,
+      "highlights": [],
+      "points": [
+        880,
+        510,
+        910,
+        510,
+        910,
+        560,
+        880,
+        560
+      ]
+    },
+    {
+      "id": "D-26",
+      "zone": "D",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1800,
+      "highlights": [],
+      "points": [
+        910,
+        510,
+        940,
+        510,
+        940,
+        560,
+        910,
+        560
+      ]
+    },
+    {
+      "id": "D-27",
+      "zone": "D",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1800,
+      "highlights": [],
+      "points": [
+        940,
+        510,
+        970,
+        510,
+        970,
+        560,
+        940,
+        560
+      ]
+    },
+    {
+      "id": "D-28",
+      "zone": "D",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1800,
+      "highlights": [],
+      "points": [
+        970,
+        510,
+        1000,
+        510,
+        1000,
+        560,
+        970,
+        560
+      ]
+    },
+    {
+      "id": "D-29",
+      "zone": "D",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1800,
+      "highlights": [],
+      "points": [
+        1000,
+        510,
+        1030,
+        510,
+        1030,
+        560,
+        1000,
+        560
+      ]
+    },
+    {
+      "id": "D-30",
+      "zone": "D",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1800,
+      "highlights": [],
+      "points": [
+        1030,
+        510,
+        1060,
+        510,
+        1060,
+        560,
+        1030,
+        560
+      ]
+    },
+    {
+      "id": "D-31",
+      "zone": "D",
+      "status": "booked",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1800,
+      "highlights": [],
+      "points": [
+        1060,
+        510,
+        1090,
+        510,
+        1090,
+        560,
+        1060,
+        560
+      ]
+    },
+    {
+      "id": "D-32",
+      "zone": "D",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 2070,
+      "highlights": [
+        "Corner Plot"
+      ],
+      "points": [
+        1090,
+        510,
+        1120,
+        510,
+        1120,
+        560,
+        1090,
+        560
+      ]
+    },
+    {
+      "id": "D-33",
+      "zone": "D",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2125,
+      "highlights": [
+        "Corner Plot",
+        "Road Facing"
+      ],
+      "points": [
+        640,
+        600,
+        670,
+        600,
+        670,
+        650,
+        640,
+        650
+      ]
+    },
+    {
+      "id": "D-34",
+      "zone": "D",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1848,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        670,
+        600,
+        700,
+        600,
+        700,
+        650,
+        670,
+        650
+      ]
+    },
+    {
+      "id": "D-35",
+      "zone": "D",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1848,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        700,
+        600,
+        730,
+        600,
+        730,
+        650,
+        700,
+        650
+      ]
+    },
+    {
+      "id": "D-36",
+      "zone": "D",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1848,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        730,
+        600,
+        760,
+        600,
+        760,
+        650,
+        730,
+        650
+      ]
+    },
+    {
+      "id": "D-37",
+      "zone": "D",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1848,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        760,
+        600,
+        790,
+        600,
+        790,
+        650,
+        760,
+        650
+      ]
+    },
+    {
+      "id": "D-38",
+      "zone": "D",
+      "status": "booked",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1848,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        790,
+        600,
+        820,
+        600,
+        820,
+        650,
+        790,
+        650
+      ]
+    },
+    {
+      "id": "D-39",
+      "zone": "D",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1848,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        820,
+        600,
+        850,
+        600,
+        850,
+        650,
+        820,
+        650
+      ]
+    },
+    {
+      "id": "D-40",
+      "zone": "D",
+      "status": "booked",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1848,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        850,
+        600,
+        880,
+        600,
+        880,
+        650,
+        850,
+        650
+      ]
+    },
+    {
+      "id": "D-41",
+      "zone": "D",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1848,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        880,
+        600,
+        910,
+        600,
+        910,
+        650,
+        880,
+        650
+      ]
+    },
+    {
+      "id": "D-42",
+      "zone": "D",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1848,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        910,
+        600,
+        940,
+        600,
+        940,
+        650,
+        910,
+        650
+      ]
+    },
+    {
+      "id": "D-43",
+      "zone": "D",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1848,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        940,
+        600,
+        970,
+        600,
+        970,
+        650,
+        940,
+        650
+      ]
+    },
+    {
+      "id": "D-44",
+      "zone": "D",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1848,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        970,
+        600,
+        1000,
+        600,
+        1000,
+        650,
+        970,
+        650
+      ]
+    },
+    {
+      "id": "D-45",
+      "zone": "D",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1848,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        1000,
+        600,
+        1030,
+        600,
+        1030,
+        650,
+        1000,
+        650
+      ]
+    },
+    {
+      "id": "D-46",
+      "zone": "D",
+      "status": "booked",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1848,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        1030,
+        600,
+        1060,
+        600,
+        1060,
+        650,
+        1030,
+        650
+      ]
+    },
+    {
+      "id": "D-47",
+      "zone": "D",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 1848,
+      "highlights": [
+        "Road Facing"
+      ],
+      "points": [
+        1060,
+        600,
+        1090,
+        600,
+        1090,
+        650,
+        1060,
+        650
+      ]
+    },
+    {
+      "id": "D-48",
+      "zone": "D",
+      "status": "booked",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "North",
+      "ratePerSqft": 2125,
+      "highlights": [
+        "Corner Plot",
+        "Road Facing"
+      ],
+      "points": [
+        1090,
+        600,
+        1120,
+        600,
+        1120,
+        650,
+        1090,
+        650
+      ]
+    },
+    {
+      "id": "D-49",
+      "zone": "D",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 2024,
+      "highlights": [
+        "Corner Plot"
+      ],
+      "points": [
+        640,
+        650,
+        670,
+        650,
+        670,
+        700,
+        640,
+        700
+      ]
+    },
+    {
+      "id": "D-50",
+      "zone": "D",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1760,
+      "highlights": [],
+      "points": [
+        670,
+        650,
+        700,
+        650,
+        700,
+        700,
+        670,
+        700
+      ]
+    },
+    {
+      "id": "D-51",
+      "zone": "D",
+      "status": "booked",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1760,
+      "highlights": [],
+      "points": [
+        700,
+        650,
+        730,
+        650,
+        730,
+        700,
+        700,
+        700
+      ]
+    },
+    {
+      "id": "D-52",
+      "zone": "D",
+      "status": "reserved",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1760,
+      "highlights": [],
+      "points": [
+        730,
+        650,
+        760,
+        650,
+        760,
+        700,
+        730,
+        700
+      ]
+    },
+    {
+      "id": "D-53",
+      "zone": "D",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1760,
+      "highlights": [],
+      "points": [
+        760,
+        650,
+        790,
+        650,
+        790,
+        700,
+        760,
+        700
+      ]
+    },
+    {
+      "id": "D-54",
+      "zone": "D",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1760,
+      "highlights": [],
+      "points": [
+        790,
+        650,
+        820,
+        650,
+        820,
+        700,
+        790,
+        700
+      ]
+    },
+    {
+      "id": "D-55",
+      "zone": "D",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1760,
+      "highlights": [],
+      "points": [
+        820,
+        650,
+        850,
+        650,
+        850,
+        700,
+        820,
+        700
+      ]
+    },
+    {
+      "id": "D-56",
+      "zone": "D",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1760,
+      "highlights": [],
+      "points": [
+        850,
+        650,
+        880,
+        650,
+        880,
+        700,
+        850,
+        700
+      ]
+    },
+    {
+      "id": "D-57",
+      "zone": "D",
+      "status": "sold",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1760,
+      "highlights": [],
+      "points": [
+        880,
+        650,
+        910,
+        650,
+        910,
+        700,
+        880,
+        700
+      ]
+    },
+    {
+      "id": "D-58",
+      "zone": "D",
+      "status": "booked",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1760,
+      "highlights": [],
+      "points": [
+        910,
+        650,
+        940,
+        650,
+        940,
+        700,
+        910,
+        700
+      ]
+    },
+    {
+      "id": "D-59",
+      "zone": "D",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1760,
+      "highlights": [],
+      "points": [
+        940,
+        650,
+        970,
+        650,
+        970,
+        700,
+        940,
+        700
+      ]
+    },
+    {
+      "id": "D-60",
+      "zone": "D",
+      "status": "booked",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1760,
+      "highlights": [],
+      "points": [
+        970,
+        650,
+        1000,
+        650,
+        1000,
+        700,
+        970,
+        700
+      ]
+    },
+    {
+      "id": "D-61",
+      "zone": "D",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1760,
+      "highlights": [],
+      "points": [
+        1000,
+        650,
+        1030,
+        650,
+        1030,
+        700,
+        1000,
+        700
+      ]
+    },
+    {
+      "id": "D-62",
+      "zone": "D",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1760,
+      "highlights": [],
+      "points": [
+        1030,
+        650,
+        1060,
+        650,
+        1060,
+        700,
+        1030,
+        700
+      ]
+    },
+    {
+      "id": "D-63",
+      "zone": "D",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 1760,
+      "highlights": [],
+      "points": [
+        1060,
+        650,
+        1090,
+        650,
+        1090,
+        700,
+        1060,
+        700
+      ]
+    },
+    {
+      "id": "D-64",
+      "zone": "D",
+      "status": "available",
+      "areaSqft": 1500,
+      "dimensions": "30 x 50",
+      "facing": "South",
+      "ratePerSqft": 2024,
+      "highlights": [
+        "Corner Plot"
+      ],
+      "points": [
+        1090,
+        650,
+        1120,
+        650,
+        1120,
+        700,
+        1090,
+        700
+      ]
+    }
+  ],
+  "roads": [
+    {
+      "points": [
+        60,
+        60,
+        1140,
+        60,
+        1140,
+        720,
+        60,
+        720
+      ],
+      "width": 40,
+      "closed": true,
+      "name": "Ring Road"
+    },
+    {
+      "points": [
+        60,
+        200,
+        1140,
+        200
+      ],
+      "width": 40
+    },
+    {
+      "points": [
+        60,
+        390,
+        1140,
+        390
+      ],
+      "width": 60,
+      "name": "60ft Main Spine"
+    },
+    {
+      "points": [
+        60,
+        580,
+        1140,
+        580
+      ],
+      "width": 40
+    },
+    {
+      "points": [
+        600,
+        60,
+        600,
+        720
+      ],
+      "width": 40,
+      "name": "40ft Central Avenue"
+    }
+  ],
+  "amenities": [
+    {
+      "id": "club",
+      "name": "Clubhouse & Pool",
+      "icon": "club",
+      "x": 770,
+      "y": 270,
+      "rect": [
+        640,
+        220,
+        260,
+        100
+      ]
+    },
+    {
+      "id": "park",
+      "name": "Central Park",
+      "icon": "park",
+      "x": 190,
+      "y": 650,
+      "rect": [
+        80,
+        600,
+        220,
+        100
+      ]
+    },
+    {
+      "id": "kids",
+      "name": "Kids Play Area",
+      "icon": "school",
+      "x": 420,
+      "y": 345,
+      "rect": [
+        340,
+        320,
+        160,
+        40
+      ]
+    },
+    {
+      "id": "gate",
+      "name": "Main Entry Gate",
+      "icon": "gate",
+      "x": 600,
+      "y": 745
+    },
+    {
+      "id": "temple",
+      "name": "Temple",
+      "icon": "temple",
+      "x": 1010,
+      "y": 745
+    },
+    {
+      "id": "water",
+      "name": "Water Tank",
+      "icon": "water",
+      "x": 200,
+      "y": 745
+    }
+  ],
+  "gallery": [
+    {
+      "type": "image",
+      "url": "/gallery/entrance.svg",
+      "caption": "Grand entrance arch"
+    },
+    {
+      "type": "image",
+      "url": "/gallery/clubhouse.svg",
+      "caption": "Clubhouse & swimming pool"
+    },
+    {
+      "type": "image",
+      "url": "/gallery/park.svg",
+      "caption": "Central landscaped park"
+    },
+    {
+      "type": "image",
+      "url": "/gallery/roads.svg",
+      "caption": "40ft concrete internal roads"
+    }
+  ],
+  "brochureUrl": "/brochure.pdf",
+  "approvals": [
+    {
+      "name": "RERA Certificate",
+      "url": "#"
+    },
+    {
+      "name": "Layout Approval",
+      "url": "#"
+    },
+    {
+      "name": "NA Order",
+      "url": "#"
+    }
+  ],
+  "salesContact": {
+    "name": "Sales Desk",
+    "phone": "+91 90000 00000",
+    "whatsapp": "919000000000"
+  }
+}
