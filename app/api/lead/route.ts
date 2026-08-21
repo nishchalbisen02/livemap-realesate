@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server';
-import fs from 'node:fs';
-import path from 'node:path';
+import { getStore } from '@/lib/store';
 
 export const runtime = 'nodejs';
 
@@ -14,15 +13,12 @@ interface LeadBody {
 }
 
 /**
- * Lead capture.
+ * Lead capture from the public viewer.
  *
- * Storage strategy, in order:
- *   1. POST to LEAD_WEBHOOK_URL if set  — use this in production.
- *      (Works with a Google Apps Script endpoint, Zapier, Make, or your CRM.)
- *   2. Append to data/leads.jsonl       — works locally; on serverless hosts
- *      the filesystem is read-only, so this is a no-op there by design.
- *   3. console.log                       — always, so leads show up in your
- *      hosting provider's logs even if 1 and 2 are unavailable.
+ * Every lead is written to the store (Supabase, or JSON files when Supabase
+ * is not configured) so it shows up in the CRM with the plot number attached.
+ * If LEAD_WEBHOOK_URL is set it is also forwarded there — useful for pushing
+ * into a Google Sheet, Zapier or an existing CRM.
  */
 export async function POST(req: Request) {
   let body: LeadBody;
@@ -48,11 +44,21 @@ export async function POST(req: Request) {
     phone,
     budget: (body.budget ?? '').trim() || null,
     message: (body.message ?? '').trim().slice(0, 1000) || null,
-    project: (body.project ?? '').trim() || null,
+    projectSlug: (body.project ?? '').trim() || null,
     plotId: body.plotId ?? null,
   };
 
+  // Logged as well as stored, so leads are recoverable from hosting logs even
+  // if the database write fails.
   console.log('[haathi-home] LEAD', JSON.stringify(lead));
+
+  let stored = true;
+  try {
+    await getStore().addLead(lead);
+  } catch (err) {
+    stored = false;
+    console.error('[haathi-home] lead store failed', err);
+  }
 
   const webhook = process.env.LEAD_WEBHOOK_URL;
   if (webhook) {
@@ -67,13 +73,7 @@ export async function POST(req: Request) {
     }
   }
 
-  try {
-    const dir = path.join(process.cwd(), 'data');
-    fs.mkdirSync(dir, { recursive: true });
-    fs.appendFileSync(path.join(dir, 'leads.jsonl'), JSON.stringify(lead) + '\n', 'utf-8');
-  } catch {
-    // Read-only filesystem (Vercel/Netlify). The webhook + log paths above cover it.
-  }
-
-  return NextResponse.json({ ok: true });
+  // The buyer should not see a failure they cannot act on; the log and webhook
+  // paths still carry the lead.
+  return NextResponse.json({ ok: true, stored });
 }

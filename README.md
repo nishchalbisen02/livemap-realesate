@@ -16,8 +16,9 @@ own product under the **Haathi Home** brand.
 | `/` | Marketing site — hero, features, pricing, FAQ | Developers you are selling to |
 | `/p/<slug>` | **The product.** Interactive plot viewer for one project | Your client's buyers |
 | `/admin` | Layout builder — draw plots, set prices, publish | You only |
+| `/admin/crm` | Sales CRM — availability, buyers, leads | You + your sales team |
+| `/login` | Admin sign-in | — |
 | `/api/lead` | Lead capture endpoint | — |
-| `/api/projects` | Read/write project JSON | — |
 
 Copy `.env.example` to `.env.local` before your first run.
 
@@ -192,6 +193,71 @@ Point your domain at it, and each client project is live at
 For a client who wants it on **their own** domain, add their domain in Vercel
 and point it at the same deployment.
 
+## The sales CRM
+
+`/admin/crm` is the console your team lives in.
+
+**Inventory tab** — every plot with its status, buyer, deal value and sales
+executive. Change a status from the dropdown and it is live on the public
+viewer within 30 seconds. Click **Edit** to record the buyer's name and phone,
+the agreed price (which can differ from the list price), the booking date and
+free-text notes.
+
+The tiles at the top answer the questions an owner actually asks: how much value
+is booked, how much is still on the shelf, how many plots are gone.
+
+**Leads tab** — every enquiry from the viewer, with the plot number attached, so
+your team knows what the buyer was looking at. Move a lead through
+New → Contacted → Site visit → Negotiating → Booked/Lost, and reply on WhatsApp
+in one click.
+
+### Protecting it
+
+The CRM holds buyer names and phone numbers, so set a password before the site
+goes online:
+
+```
+ADMIN_PASSWORD=something-long-and-not-guessable
+```
+
+Without it the console is open to anyone who finds the URL, and the sign-in page
+says so in as many words. This is a single shared password — fine for an owner
+plus a small team. There are no per-user accounts yet.
+
+## Storage: files vs Supabase
+
+|  | Local JSON files | Supabase |
+|---|---|---|
+| Setup | none | create a project, run one SQL file |
+| Who can edit | one person, on one machine | your whole team, anywhere |
+| Works on Vercel | **no** — read-only filesystem | yes |
+
+The app picks automatically: Supabase when `NEXT_PUBLIC_SUPABASE_URL` and
+`SUPABASE_SERVICE_ROLE_KEY` are both set, JSON files otherwise. The CRM header
+shows which one is live.
+
+**You need Supabase for any real deployment.** Serverless hosts cannot write
+files, so the JSON store is for local use only.
+
+### Setting up Supabase
+
+1. Create a free project at [supabase.com](https://supabase.com)
+2. Open **SQL Editor → New query**, paste all of
+   [`supabase/schema.sql`](supabase/schema.sql), and run it
+3. From **Settings → API**, copy into `.env.local` (and into Vercel's
+   environment variables):
+
+```
+NEXT_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=eyJ...
+```
+
+The schema keeps row-level security **on with no public policy**, so the anon
+key cannot read buyer data even if it leaks. Only your server, using the service
+role key, can touch those tables. It also records every status change in a
+`plot_history` table — useful the day a broker insists a plot "was available
+yesterday".
+
 ### Lead capture in production
 
 Leads are logged to your hosting provider's logs, and written to
@@ -208,6 +274,8 @@ LEAD_WEBHOOK_URL=https://script.google.com/macros/s/xxxx/exec
 
 ## Before you hand a project to a paying client
 
+- [ ] Set `ADMIN_PASSWORD` — without it the CRM is open to anyone
+- [ ] Connect Supabase, or the CRM cannot save anything in production
 - [ ] Replace every `// TODO` in `lib/site.config.ts`
 - [ ] Remove the demo watermark — set `SHOW_DEMO_WATERMARK = false` at the top of
       [`components/viewer/PlotViewer.tsx`](components/viewer/PlotViewer.tsx)
@@ -232,6 +300,9 @@ components/
   admin/Builder.tsx     the layout builder
 lib/
   site.config.ts        ← your brand, contact and pricing
+  geo.ts                local CAD feet <-> lat/lng
+  auth.ts               admin password gate
+  store/                CRM data: Supabase, or JSON fallback
   types.ts              data model + price/geometry helpers
   projects.ts           loads project JSON
 data/projects/*.json    one file per client project

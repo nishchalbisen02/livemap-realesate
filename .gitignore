@@ -5,3 +5,9 @@ out/
 *.tsbuildinfo
 next-env.d.ts
 .DS_Store
+
+# Runtime CRM data — belongs in Supabase, not in the repo.
+# (Kept out of git so buyer names and phone numbers are never committed.)
+data/state/
+data/leads.json
+data/leads.jsonl
