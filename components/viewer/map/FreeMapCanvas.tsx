@@ -5,7 +5,7 @@ import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import type { Plot } from '@/lib/types';
 import { STATUS_META } from '@/lib/types';
-import { areaLabels, haversine, pointsToRing, type LngLat } from '@/lib/geo';
+import { areaLabels, haversine, localToLngLat, pointsToRing, type LngLat } from '@/lib/geo';
 import {
   DETAIL_MIN_ZOOM,
   FREE_ATTRIBUTION,
@@ -205,6 +205,28 @@ export function FreeMapCanvas({
     map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right');
 
     map.on('load', () => {
+      // The sanctioned drawing goes underneath the plots, pinned by the same
+      // geo anchor so artwork and polygons move as one.
+      const ov = project.layoutOverlay;
+      if (ov) {
+        map.addSource('layout', {
+          type: 'image',
+          url: ov.url,
+          coordinates: [
+            localToLngLat(0, 0, geo),
+            localToLngLat(ov.widthFt, 0, geo),
+            localToLngLat(ov.widthFt, ov.heightFt, geo),
+            localToLngLat(0, ov.heightFt, geo),
+          ],
+        });
+        map.addLayer({
+          id: 'layout',
+          type: 'raster',
+          source: 'layout',
+          paint: { 'raster-opacity': ov.opacity ?? 0.85, 'raster-fade-duration': 0 },
+        });
+      }
+
       map.addSource('plots', { type: 'geojson', data: buildData() });
       map.addLayer({
         id: 'plots-fill',
@@ -237,6 +259,14 @@ export function FreeMapCanvas({
       const fitProject = (animate = false) => {
         const b = new maplibregl.LngLatBounds();
         for (const ring of rings.values()) for (const c of ring) b.extend(c);
+        // A project may be overlay-only while its plots are still being traced,
+        // so fall back to the drawing's own extent.
+        if (rings.size === 0 && ov) {
+          b.extend(localToLngLat(0, 0, geo));
+          b.extend(localToLngLat(ov.widthFt, 0, geo));
+          b.extend(localToLngLat(ov.widthFt, ov.heightFt, geo));
+          b.extend(localToLngLat(0, ov.heightFt, geo));
+        }
         if (!b.isEmpty()) map.fitBounds(b, { padding: 56, duration: animate ? 900 : 0 });
       };
 

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Plot } from '@/lib/types';
 import { STATUS_META } from '@/lib/types';
-import { areaLabels, haversine, pointsToRing, type LngLat } from '@/lib/geo';
+import { areaLabels, haversine, localToLngLat, pointsToRing, type LngLat } from '@/lib/geo';
 import { DETAIL_MIN_ZOOM, LABEL_MIN_ZOOM } from '@/lib/mapConfig';
 import { loadGoogleMaps } from './loadGoogle';
 import type { MapApi, MapCanvasProps } from './types';
@@ -187,12 +187,13 @@ export function GoogleMapCanvas({
 
 
     const first = project.plots[0];
-    const center = first
-      ? (() => {
-          const r = rings.get(first.id)!;
-          return { lat: r[0][1], lng: r[0][0] };
-        })()
-      : { lat: geo.origin.lat, lng: geo.origin.lng };
+    const center =
+      first && rings.get(first.id)
+        ? (() => {
+            const r = rings.get(first.id)!;
+            return { lat: r[0][1], lng: r[0][0] };
+          })()
+        : { lat: geo.origin.lat, lng: geo.origin.lng };
 
     const map = new maps.Map(host, {
       center,
@@ -216,6 +217,46 @@ export function GoogleMapCanvas({
       repaint();
     };
     probe.setMap(map);
+
+    /* ---- sanctioned layout drawing, beneath the plots ----
+       Google has no rotatable ground overlay, so the drawing is an <img>
+       positioned by projecting two of its corners and rotated with CSS. */
+    const ov = project.layoutOverlay;
+    if (ov) {
+      const tl = localToLngLat(0, 0, geo);
+      const tr = localToLngLat(ov.widthFt, 0, geo);
+      const bl = localToLngLat(0, ov.heightFt, geo);
+
+      const layer = new maps.OverlayView();
+      const img = document.createElement('img');
+      img.src = ov.url;
+      img.style.position = 'absolute';
+      img.style.transformOrigin = 'top left';
+      img.style.opacity = String(ov.opacity ?? 0.85);
+      img.style.pointerEvents = 'none';
+
+      layer.onAdd = () => {
+        layer.getPanes()?.mapPane.appendChild(img);
+      };
+      layer.onRemove = () => img.remove();
+      layer.draw = () => {
+        const proj = layer.getProjection();
+        if (!proj) return;
+        const p0 = proj.fromLatLngToDivPixel(new maps.LatLng(tl[1], tl[0]));
+        const p1 = proj.fromLatLngToDivPixel(new maps.LatLng(tr[1], tr[0]));
+        const p2 = proj.fromLatLngToDivPixel(new maps.LatLng(bl[1], bl[0]));
+        if (!p0 || !p1 || !p2) return;
+        const wpx = Math.hypot(p1.x - p0.x, p1.y - p0.y);
+        const hpx = Math.hypot(p2.x - p0.x, p2.y - p0.y);
+        const angle = (Math.atan2(p1.y - p0.y, p1.x - p0.x) * 180) / Math.PI;
+        img.style.left = `${p0.x}px`;
+        img.style.top = `${p0.y}px`;
+        img.style.width = `${wpx}px`;
+        img.style.height = `${hpx}px`;
+        img.style.transform = `rotate(${angle}deg)`;
+      };
+      layer.setMap(map);
+    }
 
     /* ---- plots as a GeoJSON data layer ---- */
     map.data.addGeoJson({
@@ -270,6 +311,18 @@ export function GoogleMapCanvas({
       const b = new maps.LatLngBounds();
       for (const ring of rings.values()) {
         for (const [lng, lat] of ring) b.extend({ lat, lng });
+      }
+      // A project may be overlay-only while its plots are still being traced,
+      // so fall back to the drawing's own extent.
+      if (rings.size === 0 && ov) {
+        for (const c of [
+          localToLngLat(0, 0, geo),
+          localToLngLat(ov.widthFt, 0, geo),
+          localToLngLat(ov.widthFt, ov.heightFt, geo),
+          localToLngLat(0, ov.heightFt, geo),
+        ]) {
+          b.extend({ lat: c[1], lng: c[0] });
+        }
       }
       if (!b.isEmpty()) map.fitBounds(b, 48);
     };

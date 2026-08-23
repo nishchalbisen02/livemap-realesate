@@ -1,0 +1,39 @@
+{
+  "slug": "malikhedi-kalkheda",
+  "name": "Malikhedi & Kalkheda",
+  "developer": "Your Client Name",
+  "location": "Malikhedi & Kalkheda, Bhopal (M.P.)",
+  "rera": "",
+  "tagline": "Sanctioned plotted layout — 21.7 acres.",
+  "viewBox": [
+    0,
+    0,
+    970,
+    975
+  ],
+  "layoutOverlay": {
+    "url": "/layouts/malikhedi-kalkheda.svg",
+    "widthFt": 970,
+    "heightFt": 975,
+    "opacity": 0.88
+  },
+  "geo": {
+    "origin": {
+      "lat": 23.1985,
+      "lng": 77.352
+    },
+    "rotationDeg": 0,
+    "scale": 1
+  },
+  "zones": [
+    {
+      "id": "A",
+      "name": "Main Layout",
+      "color": "#22c55e"
+    }
+  ],
+  "plots": [],
+  "amenities": [],
+  "roads": [],
+  "gallery": []
+}

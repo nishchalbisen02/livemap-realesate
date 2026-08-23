@@ -85,6 +85,22 @@ export interface Project {
   satelliteImage?: string;
 
   /**
+   * The sanctioned layout drawing, laid over the satellite image.
+   *
+   * Kept as an SVG so it stays sharp when a buyer zooms onto one plot, and
+   * positioned by the same `geo` anchor as the plots — so nudging the anchor
+   * moves the artwork and the polygons together and they can never drift apart.
+   */
+  layoutOverlay?: {
+    url: string;
+    /** Size of the drawing on the ground, in the same feet as `points`. */
+    widthFt: number;
+    heightFt: number;
+    /** 0..1, default 0.85 */
+    opacity?: number;
+  };
+
+  /**
    * Where this drawing sits on the earth. Set it once in the admin
    * georeference tool and every plot lands on the satellite image.
    */
