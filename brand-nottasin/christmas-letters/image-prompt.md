@@ -1,0 +1,5 @@
+# AI image prompt (letter + envelope background, no text)
+
+Top-down flat lay photo, 4:5 vertical (1080x1350). A warm beige textured paper background with subtle fibres, scattered small gold and deep-red Christmas stars and tiny sparkles near the edges. In the centre, an open deep-red textured paper envelope tilted about 9 degrees, its flap open at the top. A blank off-white letter card with softly rounded corners sits half-inside the envelope, slightly tilted, completely empty (no text, no lines, no writing). A glossy red satin ribbon runs diagonally across the lower part of the envelope, from the left edge to the right edge of the frame, tied in a full, fluffy satin bow with two loops and two tails, bottom right of the letter. Soft studio lighting, gentle realistic drop shadows, shallow paper texture, premium editorial style, high detail, realistic satin sheen. Leave the top-right corner clean and empty for a logo. No people, no products, no logos, no watermark, no text, no holly, no green.
+
+Negative prompt: text, letters, words, watermark, logo, green background, people, hands, product, messy, blur, distorted bow, extra ribbons.
