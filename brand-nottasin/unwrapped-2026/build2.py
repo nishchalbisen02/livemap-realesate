@@ -58,7 +58,9 @@ logo=load('../client-originals-2026-12-28/logo/nottasin-logo-gold-wordmark_IMG_3
 def addlogo(s,w=190,x=56,y=44,dark=False):
     l=logo.resize((w,int(logo.height*w/logo.width)),Image.LANCZOS)
     if dark:
-        pill=Image.new('RGBA',(l.width+44,l.height+30),(0,0,0,0));ImageDraw.Draw(pill).rounded_rectangle((0,0,pill.width-1,pill.height-1),radius=18,fill=MAR+(255,));s.alpha_composite(pill,(x-22,y-15))
+        sh=Image.new('RGBA',(l.width+80,l.height+80),(0,0,0,0));al=l.split()[3].point(lambda v:int(v*0.75))
+        sh.paste((110,28,30,255),(40+3,40+4),al);sh=sh.filter(ImageFilter.GaussianBlur(3))
+        s.alpha_composite(sh,(x-40,y-40))
     s.alpha_composite(l,(x,y))
 def wrap(d,t,f,mx):
     L=[];c=''
