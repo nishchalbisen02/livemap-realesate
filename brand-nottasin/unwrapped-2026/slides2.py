@@ -2,7 +2,7 @@ exec(open('build2.py').read())
 # ===== 1 cover =====
 s=bgM('silk',seed=0.1,corners=((0,0),(1,0.35),(0.3,1)),rad=0.7);d=ImageDraw.Draw(s);addlogo(s)
 d.text((60,200),'NOTTA SIN.',font=JX(38),fill=CREAM)
-head(d,[('2026',CREAM)],AN(290),52,215,0,shadow=(40,8,10))
+head(d,[('2026',CREAM)],AN(290),52,215,0)
 band(s,'UNWRAPPED.',AN(128),W/2-20,700,-3,CREAM,MAR,padx=50,pady=10)
 block(d,"New products. Unexpected favourites. A few challenges. And a whole lot of chocolate.",JB(30),60,810,660,CREAM,42)
 for n,h,r,cx,cy in [('hazelnut-spread-clean.png',350,-6,70,1160),('millet-muesli-clean.png',400,-4,300,1165),('milchocs-clean.png',400,5,790,1165),('almond-jar.png',350,7,1010,1160)]:

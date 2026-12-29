@@ -39,7 +39,7 @@ def bgM(kind,seed=0,**k):
 def bgC(kind,seed=0,**k):
     return silk(CREAM,CST,seed,**k) if kind=='silk' else ripple(CREAM,CST,**k)
 # ---------- helpers ----------
-def sticker(im,h=None,w=None,rot=0,ol=11,shadow=True):
+def sticker(im,h=None,w=None,rot=0,ol=11,shadow=False):
     if h: im=im.resize((int(im.width*h/im.height),h),Image.LANCZOS)
     elif w: im=im.resize((w,int(im.height*w/im.width)),Image.LANCZOS)
     pad=ol+34;can=Image.new('RGBA',(im.width+2*pad,im.height+2*pad),(0,0,0,0));can.paste(im,(pad,pad),im)
@@ -58,9 +58,7 @@ logo=load('../client-originals-2026-12-28/logo/nottasin-logo-gold-wordmark_IMG_3
 def addlogo(s,w=190,x=56,y=44,dark=False):
     l=logo.resize((w,int(logo.height*w/logo.width)),Image.LANCZOS)
     if dark:
-        sh=Image.new('RGBA',(l.width+80,l.height+80),(0,0,0,0));al=l.split()[3].point(lambda v:int(v*0.75))
-        sh.paste((110,28,30,255),(40+3,40+4),al);sh=sh.filter(ImageFilter.GaussianBlur(3))
-        s.alpha_composite(sh,(x-40,y-40))
+        pass
     s.alpha_composite(l,(x,y))
 def wrap(d,t,f,mx):
     L=[];c=''
@@ -83,7 +81,7 @@ def head(d,items,f,x,y,lh,center=None,shadow=None):
 def band(s,text,f,cx,cy,rot,fill,tc,padx=40,pady=14):
     d0=ImageDraw.Draw(Image.new('RGBA',(10,10)));tw=d0.textlength(text,font=f);bb=f.getbbox(text)
     th=bb[3]-bb[1];bw,bh=int(tw+2*padx),int(th+2*pady+10)
-    im=Image.new('RGBA',(bw+60,bh+60),(0,0,0,0));sh=Image.new('RGBA',im.size,(0,0,0,0));ImageDraw.Draw(sh).rectangle((30+6,30+10,30+bw+6,30+bh+10),fill=(30,6,8,130))
+    im=Image.new('RGBA',(bw+60,bh+60),(0,0,0,0));sh=Image.new('RGBA',im.size,(0,0,0,0));ImageDraw.Draw(sh).rectangle((30+6,30+10,30+bw+6,30+bh+10),fill=(0,0,0,0))
     im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)));dd=ImageDraw.Draw(im);dd.rectangle((30,30,30+bw,30+bh),fill=fill)
     dd.text((30+padx,30+pady-bb[1]+4),text,font=f,fill=tc)
     im=im.rotate(rot,resample=Image.BICUBIC,expand=True);s.alpha_composite(im,(int(cx-im.width/2),int(cy-im.height/2)))
