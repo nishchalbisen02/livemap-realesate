@@ -46,8 +46,11 @@ def crown(w=180):
     for x in (60,100,140): dr.ellipse((x-7,133,x+7,143),fill=MAR)
     return im.resize((w,int(160*w/200)),Image.LANCZOS)
 def pc(img,x,y,rot=0): putc(img,rot and img.rotate(rot,expand=True,resample=Image.BICUBIC) or img,x,y)
+def bgF():
+    x,y=np.meshgrid(np.linspace(0,1,W),np.linspace(0,1,H));g=(1-0.07*np.hypot(x-.5,y-.45)*1.4)[...,None]
+    return Image.fromarray(np.clip(np.array(CREAM,np.float32)*g,0,255).astype(np.uint8)).convert('RGBA')
 # ===== 1 cover =====
-s=bgC('silk',seed=0.4,corners=((1,0),(0,1),(1,1)),rad=0.7);d=ImageDraw.Draw(s);addlogo(s,x=W-60-150,w=150)
+s=bgF();d=ImageDraw.Draw(s);addlogo(s,x=W-60-150,w=150)
 head(d,[('2026',RED)],AN(300),52,70,0)
 band(s,'UNWRAPPED.',AN(120),W/2-40,520,-3,MAR,CREAM,padx=44,pady=8)
 block(d,"New products. Unexpected favourites. A few challenges. And a whole lot of chocolate.",JB(30),60,610,760,RED,42)
@@ -58,26 +61,26 @@ for n,cx,r in [('millet-muesli-clean.png',160,-4),('milbites.png',420,2),('milch
 putc(s,sticker(J['almond-bar-box-clean2.png'],w=300,rot=-3),915,1170)
 save(s,'01-cover')
 # ===== 2 bars =====
-s=bgM('silk',seed=0.5,corners=((1,0),(0,1)),rad=0.65);d=ImageDraw.Draw(s)
-HD(s,[('WE RAISED','p'),('THE BAR.','b'),('LITERALLY.','p')],'m')
-d=ImageDraw.Draw(s);y=block(d,"We wanted to create nutrition bars that tasted like an indulgence, not a compromise.",JB(30),60,580,640,CREAM,42)
-runs(s,[("In ",0),("August",1),(", we made it happen with four delicious variants.",0)],60,y+8,640,44,'m')
+s=bgF();d=ImageDraw.Draw(s)
+HD(s,[('WE RAISED','p'),('THE BAR.','b'),('LITERALLY.','p')],'c')
+d=ImageDraw.Draw(s);y=block(d,"We wanted to create nutrition bars that tasted like an indulgence, not a compromise.",JB(30),60,580,640,RED,42)
+runs(s,[("In ",0),("August",1),(", we made it happen with four delicious variants.",0)],60,y+8,640,44,'c')
 putc(s,sticker(J['almond-bar-box-clean2.png'],w=520,rot=-3),290,1110)
 for k,cap,cx,cy,r in [('almond','CHOCO ALMOND',700,925,-4),('almond-fudge','ALMOND FUDGE',915,925,4),('berry','CHOCO BERRY',700,1160,3),('peanut-fudge','PEANUT FUDGE',915,1160,-3)]:
     putc(s,sticker(bars[k],w=205,rot=r,ol=9),cx,cy)
-    d=ImageDraw.Draw(s);f=AN(30);d.text((cx-d.textlength(cap,font=f)/2,cy+88),cap,font=f,fill=GOLD)
+    d=ImageDraw.Draw(s);f=AN(30);d.text((cx-d.textlength(cap,font=f)/2,cy+88),cap,font=f,fill=MAR)
 save(s,'02-bars')
 # ===== 3 trio =====
-s=bgM('ripple',rad=0.46,freq=3.0);d=ImageDraw.Draw(s)
-HD(s,[('THREE TURNED','p'),('OUT TO BE','p'),('BETTER THAN ONE.','b')],'m')
-d=ImageDraw.Draw(s);block(d,"Our Rebel Trio emerged as your top pick. Apparently, choosing just one flavour was overrated!",JB(30),60,580,700,CREAM,42)
+s=bgF();d=ImageDraw.Draw(s)
+HD(s,[('THREE TURNED','p'),('OUT TO BE','p'),('BETTER THAN ONE.','b')],'c')
+d=ImageDraw.Draw(s);block(d,"Our Rebel Trio emerged as your top pick. Apparently, choosing just one flavour was overrated!",JB(30),60,580,700,RED,42)
 putc(s,sticker(J['hazelnut-spread-clean.png'],h=360,rot=-8),200,1130)
 putc(s,sticker(J['almond-jar.png'],h=360,rot=8),880,1140)
 putc(s,sticker(J['strawberry-jar-clean.png'],h=420,rot=0),540,1100)
-b=badge([('YOUR',0.13),('#1',0.36),('FAVOURITE',0.12)],d_px=290,rot=10);putc(s,b,890,690)
+b=badge([('YOUR',0.13),('#1',0.36),('FAVOURITE',0.12)],d_px=290,rot=10,fill=MAR,ink=CREAM);putc(s,b,890,690)
 save(s,'03-trio')
 # ===== 4 twist =====
-s=bgC('ripple',rad=0.46,freq=3.0);d=ImageDraw.Draw(s)
+s=bgF();d=ImageDraw.Draw(s)
 HD(s,[('2026 HAD A','p'),('BERRY INTERESTING','p'),('PLOT TWIST.','b')],'c')
 d=ImageDraw.Draw(s);block(d,"Who would have thought that Choco Strawberry would outsell Choco Hazelnut on our website? You surprised us!",JB(30),60,580,780,RED,42)
 putc(s,sticker(J['strawberry-jar-clean.png'],h=450,rot=-5),290,1045)
@@ -87,9 +90,17 @@ band(s,'VS',AN(70),590,1050,-6,MAR,CREAM,padx=30,pady=6)
 band(s,'THE UNEXPECTED WINNER.',AN(44),420,1300,-2,MAR,CREAM,padx=24,pady=6)
 save(s,'04-twist')
 # ===== 5 =====
-exec(OLD['5'].replace("addlogo(s)","pass") if False else OLD['5'])
+s=bgF();d=ImageDraw.Draw(s)
+HD(s,[('NOT EVERYTHING','p'),('WORKED THE','b'),('FIRST TIME.','p')],'c',y=150)
+d=ImageDraw.Draw(s);y=block(d,"Creating delicious food without added sugar is easier said than done.",JX(30),60,590,900,RED,40)
+block(d,"Some recipes took us back to the drawing board. Others took us back to the kitchen. But compromising on taste was never an option.",JB(26),60,y+10,640,RED,36)
+def ph(path,box,w,rot):
+    im=Image.open(path).convert('RGBA').crop(box);im=im.resize((w,int(im.height*w/im.width)),Image.LANCZOS);return sticker(im,rot=rot,ol=14)
+putc(s,ph('drive-bts-photos/bar-coating-1.jpg',(100,330,1000,1330),420,-5),270,1090)
+putc(s,ph('drive-bts-photos/berry-bar-ready-to-be-coated.jpg',(0,500,899,1399),380,6),760,1130)
+save(s,'05-bts')
 # ===== 6 reach =====
-s=bgC('silk',seed=0.3,corners=((0,0),(1,1)),rad=0.65);d=ImageDraw.Draw(s)
+s=bgF();d=ImageDraw.Draw(s)
 HD(s,[('WE MOVED INTO','p'),('MORE','p'),('NEIGHBOURHOODS.','b')],'c',size=100,pitch=122)
 d=ImageDraw.Draw(s);block(d,"From online orders to your favourite quick-commerce platforms, finding Notta Sin became a little easier this year.",JB(30),60,560,760,RED,42)
 d.text((60,715),'NEW ON OUR SHELF IN 2026',font=AN(40),fill=MAR)
@@ -101,8 +112,8 @@ for n,h,r,cx,cy in [('millet-muesli-clean.png',300,-5,170,1160),('milchocs-clean
 save(s,'06-reach')
 # ===== 7 chocolate =====
 def choc():
-    xs=np.arange(W,dtype=np.float32);edge=560+22*np.sin(xs/85)+14*np.sin(xs/37+1)
-    for xc,w,L in [(70,44,700),(190,36,640),(300,52,760),(430,34,660),(560,58,790),(690,40,700),(800,50,730),(920,36,650),(1020,46,760)]:
+    xs=np.arange(W,dtype=np.float32);edge=170+14*np.sin(xs/85)+9*np.sin(xs/37+1)
+    for xc,w,L in [(70,40,330),(190,34,270),(300,48,470),(430,32,300),(560,54,540),(690,38,340),(800,46,430),(920,34,300),(1020,42,380)]:
         dx=xs-xc;m=np.abs(dx)<w;yv=(L-w)+np.sqrt(np.maximum(w*w-dx*dx,0));edge=np.where(m,np.maximum(edge,yv),edge)
     ys=np.arange(H,dtype=np.float32)[:,None];mask=(ys<edge[None,:]).astype(np.float32)
     mask=cv2.GaussianBlur(mask,(0,0),9);mask=(mask>0.5).astype(np.uint8)
@@ -118,21 +129,30 @@ def cube(c,r):
     cx,cy=c;P=lambda dx,dy:(cx+dx*r,cy+dy*r);dr=ImageDraw.Draw(s)
     for pts,col in [([P(0,-1),P(.866,-.5),P(0,0),P(-.866,-.5)],(252,250,246)),([P(-.866,-.5),P(0,0),P(0,1),P(-.866,.5)],(226,222,215)),([P(0,0),P(.866,-.5),P(.866,.5),P(0,1)],(198,193,186))]:
         dr.polygon(pts,fill=col,outline=(165,160,152))
-s=bgC('silk',seed=0.7,corners=((1,1),(0,1)),rad=0.5)
-ch=choc();sh=Image.new('RGBA',s.size,(0,0,0,0));sh.paste((30,10,6,150),(0,16),ch.split()[3]);s.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16)));s.alpha_composite(ch)
-d=ImageDraw.Draw(s)
-head(d,[('OUR LONGEST',CREAM),('RELATIONSHIP?',CREAM)],AN(112),60,110,124)
-band(s,'CHOCOLATE.',AN(112),34+ (d.textlength('CHOCOLATE.',font=AN(112))+52)/2,445,-2,GOLD,DMAR,padx=26,pady=8)
-d=ImageDraw.Draw(s);d.text((60,860),'OUR BIGGEST DISAGREEMENT?',font=AN(60),fill=RED)
-d.text((60,935),'ADDED SUGAR.',font=AN(112),fill=MAR);d.line((50,1000,560,980),fill=MAR,width=12)
-for c in [(840,1050),(930,1000),(950,1100),(860,1140),(770,1100)]: cube(c,58)
-d=ImageDraw.Draw(s);cx,cy,rr=860,1075,140;d.ellipse((cx-rr,cy-rr,cx+rr,cy+rr),outline=MAR,width=16);d.line((cx-rr*.7,cy-rr*.7,cx+rr*.7,cy+rr*.7),fill=MAR,width=16)
-d.text((60,1262),"Some things just aren't meant to be together.",font=JB(30),fill=RED)
+s=bgF()
+ch=choc();sh=Image.new('RGBA',s.size,(0,0,0,0));sh.paste((30,10,6,130),(0,14),ch.split()[3]);s.alpha_composite(sh.filter(ImageFilter.GaussianBlur(14)));s.alpha_composite(ch)
+HD(s,[('OUR LONGEST','p'),('RELATIONSHIP?','p'),('CHOCOLATE.','b')],'c',y=560)
+d=ImageDraw.Draw(s);d.text((60,1040),'OUR BIGGEST DISAGREEMENT?',font=AN(62),fill=RED)
+d.text((60,1110),'ADDED SUGAR.',font=AN(118),fill=MAR);d.line((50,1185,640,1165),fill=MAR,width=12)
+d.text((60,1285),"Some things just aren't meant to be together.",font=JB(30),fill=RED)
 save(s,'07-chocolate')
 # ===== 8 =====
-exec(OLD['8']);
-# ===== 9 =====
-exec(OLD['9'])
+s=bgF();d=ImageDraw.Draw(s)
+HD(s,[('YOU MADE ROOM','p'),('FOR US IN YOUR DAY.','p')],'c',y=150,pitch=130)
+d=ImageDraw.Draw(s);y=block(d,"Your breakfast bowls. Your office snack drawers. Your post-workout cravings.",JX(30),60,440,640,RED,42)
+block(d,"Thousands of orders later, we're still excited about every single one.",JB(28),60,y+14,640,RED,38)
+for n,h,r,cx,cy in [('millet-muesli-clean.png',400,-6,190,1050),('milchocs-clean.png',410,5,500,1060),('milbites.png',400,-4,810,1070)]:
+    putc(s,sticker(J[n],h=h,rot=r),cx,cy)
+save(s,'08-customers')
+# ===== 9 promise =====
+s=bgF();d=ImageDraw.Draw(s)
+head(d,[("A LOT CHANGED IN 2026.",RED),("ONE THING DIDN'T.",MAR)],AN(72),60,150,84)
+band(s,'NO ADDED SUGAR.',AN(138),W/2-10,470,-2,MAR,CREAM,padx=30,pady=6)
+d=ImageDraw.Draw(s);head(d,[('NO PALM OIL.',RED)],AN(138),0,590,0,center=W/2+20)
+band(s,'NO COMPROMISE',AN(138),W/2+10,860,2,GOLD,DMAR,padx=30,pady=6)
+d=ImageDraw.Draw(s);head(d,[('ON TASTE.',RED)],AN(138),0,960,0,center=W/2-10)
+d.text((60,1215),"And we're taking that promise into 2027.",font=JB(32),fill=RED)
+save(s,'09-promise')
 # ===== 10 thank you =====
 s=Image.new('RGBA',(W,H),CREAM+(255,));x,y=np.meshgrid(np.linspace(0,1,W),np.linspace(0,1,H))
 g=(1-0.07*np.hypot(x-.5,y-.45)*1.4)[...,None];s=Image.fromarray(np.clip(np.array(CREAM,np.float32)*g,0,255).astype(np.uint8)).convert('RGBA')
