@@ -131,18 +131,17 @@ def cube(c,r):
     for pts,col in [([P(0,-1),P(.866,-.5),P(0,0),P(-.866,-.5)],(252,250,246)),([P(-.866,-.5),P(0,0),P(0,1),P(-.866,.5)],(226,222,215)),([P(0,0),P(.866,-.5),P(.866,.5),P(0,1)],(198,193,186))]:
         dr.polygon(pts,fill=col,outline=(165,160,152))
 s=bgF()
-ch=choc();sh=Image.new('RGBA',s.size,(0,0,0,0));sh.paste((30,10,6,130),(0,14),ch.split()[3]);s.alpha_composite(sh.filter(ImageFilter.GaussianBlur(14)));s.alpha_composite(ch)
-HD(s,[('OUR LONGEST','p'),('RELATIONSHIP?','p'),('CHOCOLATE.','b')],'c',y=560)
-d=ImageDraw.Draw(s);d.text((60,1040),'OUR BIGGEST DISAGREEMENT?',font=AN(62),fill=RED)
-d.text((60,1110),'ADDED SUGAR.',font=AN(118),fill=MAR);d.line((50,1185,640,1165),fill=MAR,width=12)
-d.text((60,1285),"Some things just aren't meant to be together.",font=JB(30),fill=RED)
+HD(s,[('OUR LONGEST','p'),('RELATIONSHIP?','p'),('CHOCOLATE.','b')],'c',y=390)
+d=ImageDraw.Draw(s);d.text((60,870),'OUR BIGGEST DISAGREEMENT?',font=AN(62),fill=RED)
+d.text((60,940),'ADDED SUGAR.',font=AN(118),fill=MAR);d.line((50,1015,640,995),fill=MAR,width=12)
+d.text((60,1115),"Some things just aren't meant to be together.",font=JB(30),fill=RED)
 save(s,'08-chocolate')
 # ===== 8 =====
 s=bgF();d=ImageDraw.Draw(s)
 HD(s,[('YOU MADE ROOM','p'),('FOR US IN YOUR DAY.','p')],'c',y=150,pitch=130)
 d=ImageDraw.Draw(s);y=block(d,"Your breakfast bowls. Your office snack drawers. Your post-workout cravings.",JX(30),60,440,640,RED,42)
 block(d,"Thousands of orders later, we're still excited about every single one.",JB(28),60,y+14,640,RED,38)
-for k,(n,r,cx) in enumerate([('woman',-2,210),('man',1.5,540),('boy',-1.5,870)]):
+for k,(n,r,cx) in enumerate([('woman',-2,210),('bowl',1.5,540),('boy',-1.5,870)]):
     ph=Image.open(f'assets/web-people/{n}.jpg').convert('RGBA');ph=ph.resize((300,int(ph.height*300/ph.width)),Image.LANCZOS)
     putc(s,sticker(ph,rot=r,ol=12),cx,960)
 save(s,'09-customers')
