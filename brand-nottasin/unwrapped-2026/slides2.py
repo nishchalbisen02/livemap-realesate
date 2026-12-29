@@ -5,10 +5,9 @@ d.text((60,200),'NOTTA SIN.',font=JX(38),fill=CREAM)
 head(d,[('2026',CREAM)],AN(290),52,215,0,shadow=(40,8,10))
 band(s,'UNWRAPPED.',AN(128),W/2-20,700,-3,CREAM,MAR,padx=50,pady=10)
 block(d,"New products. Unexpected favourites. A few challenges. And a whole lot of chocolate.",JB(30),60,810,660,CREAM,42)
-for n,h,r,cx,cy in [('hazelnut-spread-clean.png',330,-9,40,1130),('millet-muesli-clean.png',400,-5,270,1130),('milbites.png',400,3,830,1120),('almond-jar.png',340,10,1040,1135),('milchocs-clean.png',390,8,1000,900)]:
+for n,h,r,cx,cy in [('hazelnut-spread-clean.png',350,-6,70,1160),('millet-muesli-clean.png',400,-4,300,1165),('milchocs-clean.png',400,5,790,1165),('almond-jar.png',350,7,1010,1160)]:
     putc(s,sticker(J[n],h=h,rot=r),cx,cy)
-putc(s,sticker(J['strawberry-jar-clean.png'],h=430,rot=-2),545,1130)
-putc(s,sticker(J['almond-bar-box-clean2.png'],w=360,rot=-4),700,1250)
+putc(s,sticker(J['strawberry-jar-clean.png'],h=450,rot=-1),545,1150)
 save(s,'01-cover')
 # ===== 2 bars =====
 s=bgC('silk',seed=0.5,corners=((1,0),(0,1)),rad=0.65);d=ImageDraw.Draw(s);addlogo(s,dark=True)
