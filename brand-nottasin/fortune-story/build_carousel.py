@@ -4,7 +4,7 @@ W,H=1080,1920
 CREAM=(244,231,211);BURG=(142,36,38)
 P=[('01','strawberry-jar-clean.png',"Life's about to get sweeter. And no, you don't have to feel guilty about it."),
 ('02','millet-muesli-clean.png',"Your glow-up will be powered by protein. Obviously."),
-('03','almond-bar-box-clean.png',"2027: Less overthinking, more protein-ing."),
+('03','almond-bar-box-clean2.png',"2027: Less overthinking, more protein-ing."),
 ('04','hazelnut-spread-clean.png',"Expect more sweet moments and fewer bitter endings.")]
 def ft(n,s): return ImageFont.truetype(F+n,s)
 def wrap(d,t,f,mx):
@@ -21,9 +21,14 @@ def prod(path,h,maxw=None):
 def put(base,im,cx,top):
     x=int(cx-im.width/2)
     sh=Image.new('RGBA',base.size,(0,0,0,0));d=ImageDraw.Draw(sh)
-    bw=im.width*0.46;by=top+im.height-6
-    d.ellipse((cx-bw,by-14,cx+bw,by+18),fill=(70,30,20,95))
-    sh=sh.filter(ImageFilter.GaussianBlur(14));base.alpha_composite(sh)
+    if im.width>im.height:
+        x0=x;W_=im.width;Hh=im.height
+        for fx0,fx1,fy in [(0.02,0.42,0.79),(0.42,0.97,0.93)]:
+            d.ellipse((x0+W_*fx0,top+Hh*fy-8,x0+W_*fx1,top+Hh*fy+12),fill=(60,25,18,150))
+    else:
+        bw=im.width*0.46;by=top+im.height-6
+        d.ellipse((cx-bw,by-14,cx+bw,by+18),fill=(70,30,20,95))
+    sh=sh.filter(ImageFilter.GaussianBlur(9));base.alpha_composite(sh)
     base.alpha_composite(im,(x,top))
 def spaced(d,txt,f,cx,y,sp):
     wd=sum(d.textlength(c,font=f)+sp for c in txt)-sp;x=cx-wd/2
