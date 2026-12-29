@@ -31,17 +31,21 @@ def addlogo(base,w,y):
     l=logo.resize((w,int(logo.height*w/logo.width)),Image.LANCZOS);base.alpha_composite(l,(W//2-w//2,y))
 # slide 1
 s=Image.new('RGBA',(W,H),CREAM+(255,));d=ImageDraw.Draw(s)
-spaced(d,'PICK YOUR FORTUNE FOR',ft('jakarta700.ttf',34),W/2,262,5)
-f2=ft('jakarta800.ttf',120);d.text((W/2-d.textlength('2027',font=f2)/2,296),'2027',font=f2,fill=BURG)
-fn=ft('jakarta800.ttf',46);fx=ft('jakarta700.ttf',32)
-cols=[270,810];rows=[(440,498),(1050,1108)]
+spaced(d,'PICK YOUR',ft('jakarta700.ttf',40),W/2,258,9)
+sz=130
+while True:
+    f2=ft('jakarta800.ttf',sz)
+    if d.textlength('Fortune for 2027',font=f2)<=930: break
+    sz-=2
+d.text((W/2-d.textlength('Fortune for 2027',font=f2)/2,300),'Fortune for 2027',font=f2,fill=BURG)
+print('heading size',sz)
+fn=ft('jakarta800.ttf',50)
+cols=[270,810];rows=[(540,598),(1075,1133)]
 for i,(n,pth,tx) in enumerate(P):
     cx=cols[i%2];ny,py=rows[i//2]
     d.text((cx-d.textlength(n,font=fn)/2,ny),n,font=fn,fill=BURG)
-    im=prod(pth,380);put(s,im,cx,py);d=ImageDraw.Draw(s)
-    y=py+380+30
-    for ln in wrap(d,tx,fx,480):
-        d.text((cx-d.textlength(ln,font=fx)/2,y),ln,font=fx,fill=BURG);y+=42
+    im=prod(pth,430);put(s,im,cx,py);d=ImageDraw.Draw(s)
+addlogo(s,140,1585)
 s.convert('RGB').save('carousel-1.png')
 # slides 2-5
 for i,(n,pth,tx) in enumerate(P):
