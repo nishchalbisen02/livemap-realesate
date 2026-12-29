@@ -140,19 +140,20 @@ def cube(c,r):
     for pts,col in [([P(0,-1),P(.866,-.5),P(0,0),P(-.866,-.5)],(252,250,246)),([P(-.866,-.5),P(0,0),P(0,1),P(-.866,.5)],(226,222,215)),([P(0,0),P(.866,-.5),P(.866,.5),P(0,1)],(198,193,186))]:
         dr.polygon(pts,fill=col,outline=(165,160,152))
 s=bgF()
-HD(s,[('OUR LONGEST','p'),('RELATIONSHIP?','p'),('CHOCOLATE.','b')],'c',y=390)
-d=ImageDraw.Draw(s);d.text((60,870),'OUR BIGGEST DISAGREEMENT?',font=AN(62),fill=RED)
-d.text((60,940),'ADDED SUGAR.',font=AN(118),fill=MAR);d.line((50,1015,640,995),fill=MAR,width=12)
-d.text((60,1115),"Some things just aren't meant to be together.",font=JB(30),fill=RED)
+putc(s,sticker(Image.open('../bar-cutouts/almond-fudge-unwrapped.png').convert('RGBA'),w=640,rot=-6),690,300)
+HD(s,[('OUR LONGEST','p'),('RELATIONSHIP?','p'),('CHOCOLATE.','b')],'c',y=600)
+d=ImageDraw.Draw(s);d.text((60,1060),'OUR BIGGEST DISAGREEMENT?',font=AN(62),fill=RED)
+d.text((60,1130),'ADDED SUGAR.',font=AN(118),fill=MAR);d.line((50,1205,640,1185),fill=MAR,width=12)
+d.text((60,1290),"Some things just aren't meant to be together.",font=JB(30),fill=RED)
 save(s,'08-chocolate')
 # ===== 8 =====
 s=bgF();d=ImageDraw.Draw(s)
 HD(s,[('YOU MADE ROOM','p'),('FOR US IN YOUR DAY.','p')],'c',y=150,pitch=130)
 d=ImageDraw.Draw(s);y=block(d,"Your breakfast bowls. Your office snack drawers. Your post-workout cravings.",JX(30),60,440,640,RED,42)
 block(d,"Thousands of orders later, we're still excited about every single one.",JB(28),60,y+14,640,RED,38)
-for k,(n,r,cx) in enumerate([('woman',-2,210),('bowl',1.5,540),('boy',-1.5,870)]):
-    ph=Image.open(f'assets/web-people/{n}.jpg').convert('RGBA');ph=ph.resize((300,int(ph.height*300/ph.width)),Image.LANCZOS)
-    putc(s,sticker(ph,rot=r,ol=12),cx,960)
+for k,(n,r,cx) in enumerate([('woman',-2,200),('bowl',1.5,540),('boy',-1.5,880)]):
+    ph=Image.open(f'assets/web-people/{n}.jpg').convert('RGBA');ph=ph.resize((320,int(ph.height*320/ph.width)),Image.LANCZOS)
+    putc(s,sticker(ph,rot=r,ol=12),cx,1000)
 save(s,'09-customers')
 # ===== 9 promise =====
 s=bgF();d=ImageDraw.Draw(s)
