@@ -112,6 +112,14 @@ for i,k in enumerate(['blinkit','zepto','instamart']):
 for n,h,r,cx,cy in [('millet-muesli-clean.png',255,-5,170,1215),('milchocs-clean.png',255,3,420,1215),('milbites.png',255,-3,670,1215),('almond-jar.png',235,5,920,1220)]:
     putc(s,sticker(J[n],h=h,rot=r),cx,cy)
 save(s,'06-reach')
+# ===== 7 team =====
+s=bgF();d=ImageDraw.Draw(s)
+HD(s,[('MEET THE PEOPLE','p'),('BEHIND THE','p'),('INDULGENCE.','b')],'c',y=110)
+d=ImageDraw.Draw(s);y=block(d,"The people who develop, make, pack, sell and talk about Notta Sin every day.",JX(30),60,550,900,RED,42)
+block(d,"None of this would be possible without them.",JB(30),60,y+10,900,RED,42)
+tp=Image.open('assets/team-factory-1.jpg').convert('RGBA').crop((0,0,1600,835));tp=tp.resize((960,int(tp.height*960/1600)),Image.LANCZOS)
+putc(s,sticker(tp,rot=-1.5,ol=14),540,1050)
+save(s,'07-team')
 # ===== 7 chocolate =====
 def choc():
     xs=np.arange(W,dtype=np.float32);edge=170+14*np.sin(xs/85)+9*np.sin(xs/37+1)
@@ -137,7 +145,7 @@ HD(s,[('OUR LONGEST','p'),('RELATIONSHIP?','p'),('CHOCOLATE.','b')],'c',y=560)
 d=ImageDraw.Draw(s);d.text((60,1040),'OUR BIGGEST DISAGREEMENT?',font=AN(62),fill=RED)
 d.text((60,1110),'ADDED SUGAR.',font=AN(118),fill=MAR);d.line((50,1185,640,1165),fill=MAR,width=12)
 d.text((60,1285),"Some things just aren't meant to be together.",font=JB(30),fill=RED)
-save(s,'07-chocolate')
+save(s,'08-chocolate')
 # ===== 8 =====
 s=bgF();d=ImageDraw.Draw(s)
 HD(s,[('YOU MADE ROOM','p'),('FOR US IN YOUR DAY.','p')],'c',y=150,pitch=130)
@@ -145,7 +153,7 @@ d=ImageDraw.Draw(s);y=block(d,"Your breakfast bowls. Your office snack drawers. 
 block(d,"Thousands of orders later, we're still excited about every single one.",JB(28),60,y+14,640,RED,38)
 for n,h,r,cx,cy in [('millet-muesli-clean.png',400,-6,190,1050),('milchocs-clean.png',410,5,500,1060),('milbites.png',400,-4,810,1070)]:
     putc(s,sticker(J[n],h=h,rot=r),cx,cy)
-save(s,'08-customers')
+save(s,'09-customers')
 # ===== 9 promise =====
 s=bgF();d=ImageDraw.Draw(s)
 head(d,[("A LOT CHANGED IN 2026.",RED),("ONE THING DIDN'T.",MAR)],AN(72),60,150,84)
@@ -154,7 +162,7 @@ d=ImageDraw.Draw(s);head(d,[('NO PALM OIL.',RED)],AN(138),0,590,0,center=W/2+20)
 band(s,'NO COMPROMISE',AN(138),W/2+10,860,2,GOLD,DMAR,padx=30,pady=6)
 d=ImageDraw.Draw(s);head(d,[('ON TASTE.',RED)],AN(138),0,960,0,center=W/2-10)
 d.text((60,1215),"And we're taking that promise into 2027.",font=JB(32),fill=RED)
-save(s,'09-promise')
+save(s,'10-promise')
 # ===== 10 thank you =====
 s=Image.new('RGBA',(W,H),CREAM+(255,));x,y=np.meshgrid(np.linspace(0,1,W),np.linspace(0,1,H))
 g=(1-0.07*np.hypot(x-.5,y-.45)*1.4)[...,None];s=Image.fromarray(np.clip(np.array(CREAM,np.float32)*g,0,255).astype(np.uint8)).convert('RGBA')
@@ -164,4 +172,4 @@ d=ImageDraw.Draw(s);y=block(d,"For every order, every review, every recommendati
 d.line((60,y+40,260,y+40),fill=GOLD,width=5)
 d.text((60,y+70),'With love,',font=ft('caveat700.ttf',92),fill=MAR)
 d.text((60,y+170),'Ashish, Shipra &',font=ft('caveat700.ttf',92),fill=MAR);d.text((60,y+270),'Team Notta Sin',font=ft('caveat700.ttf',92),fill=MAR)
-save(s,'10-thankyou')
+save(s,'11-thankyou')
