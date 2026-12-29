@@ -115,10 +115,10 @@ save(s,'06-reach')
 # ===== 7 team =====
 s=bgF();d=ImageDraw.Draw(s)
 HD(s,[('MEET THE PEOPLE','p'),('BEHIND THE','p'),('INDULGENCE.','b')],'c',y=110)
-d=ImageDraw.Draw(s);y=block(d,"The people who develop, make, pack, sell and talk about Notta Sin every day.",JX(30),60,550,900,RED,42)
+d=ImageDraw.Draw(s);y=block(d,"The hands and hearts behind Notta Sin. The people who bring our products to life, make them, pack them and get them to you.",JX(30),60,550,900,RED,42)
 block(d,"None of this would be possible without them.",JB(30),60,y+10,900,RED,42)
 tp=Image.open('assets/team-factory-1.jpg').convert('RGBA').crop((0,0,1600,835));tp=tp.resize((960,int(tp.height*960/1600)),Image.LANCZOS)
-putc(s,sticker(tp,rot=-1.5,ol=14),540,1050)
+putc(s,sticker(tp,rot=-1.5,ol=14),540,1030)
 save(s,'07-team')
 # ===== 7 chocolate =====
 def choc():
@@ -151,8 +151,9 @@ s=bgF();d=ImageDraw.Draw(s)
 HD(s,[('YOU MADE ROOM','p'),('FOR US IN YOUR DAY.','p')],'c',y=150,pitch=130)
 d=ImageDraw.Draw(s);y=block(d,"Your breakfast bowls. Your office snack drawers. Your post-workout cravings.",JX(30),60,440,640,RED,42)
 block(d,"Thousands of orders later, we're still excited about every single one.",JB(28),60,y+14,640,RED,38)
-for n,h,r,cx,cy in [('millet-muesli-clean.png',400,-6,190,1050),('milchocs-clean.png',410,5,500,1060),('milbites.png',400,-4,810,1070)]:
-    putc(s,sticker(J[n],h=h,rot=r),cx,cy)
+for k,(n,r,cx) in enumerate([('woman',-2,210),('man',1.5,540),('boy',-1.5,870)]):
+    ph=Image.open(f'assets/web-people/{n}.jpg').convert('RGBA');ph=ph.resize((300,int(ph.height*300/ph.width)),Image.LANCZOS)
+    putc(s,sticker(ph,rot=r,ol=12),cx,960)
 save(s,'09-customers')
 # ===== 9 promise =====
 s=bgF();d=ImageDraw.Draw(s)
