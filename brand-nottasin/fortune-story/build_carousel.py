@@ -4,7 +4,7 @@ W,H=1080,1920
 CREAM=(244,231,211);BURG=(142,36,38)
 P=[('01','strawberry-jar-clean.png',"Life's about to get sweeter. And no, you don't have to feel guilty about it."),
 ('02','millet-muesli-clean.png',"Your glow-up will be powered by protein. Obviously."),
-('03','milchocs-clean.png',"2027: Less overthinking, more protein-ing."),
+('03','almond-bar-box-clean.png',"2027: Less overthinking, more protein-ing."),
 ('04','hazelnut-spread-clean.png',"Expect more sweet moments and fewer bitter endings.")]
 def ft(n,s): return ImageFont.truetype(F+n,s)
 def wrap(d,t,f,mx):
@@ -14,8 +14,10 @@ def wrap(d,t,f,mx):
         if d.textlength(x,font=f)<=mx:c=x
         else:L.append(c);c=w
     L.append(c);return L
-def prod(path,h):
-    im=Image.open(path).convert('RGBA');return im.resize((int(im.width*h/im.height),h),Image.LANCZOS)
+def prod(path,h,maxw=None):
+    im=Image.open(path).convert('RGBA');w=int(im.width*h/im.height)
+    if maxw and w>maxw: h=int(h*maxw/w);w=maxw
+    return im.resize((w,h),Image.LANCZOS)
 def put(base,im,cx,top):
     x=int(cx-im.width/2)
     sh=Image.new('RGBA',base.size,(0,0,0,0));d=ImageDraw.Draw(sh)
@@ -44,7 +46,7 @@ cols=[270,810];rows=[(540,598),(1075,1133)]
 for i,(n,pth,tx) in enumerate(P):
     cx=cols[i%2];ny,py=rows[i//2]
     d.text((cx-d.textlength(n,font=fn)/2,ny),n,font=fn,fill=BURG)
-    im=prod(pth,430);put(s,im,cx,py);d=ImageDraw.Draw(s)
+    im=prod(pth,430,480);py2=py+(430-im.height)//2 if im.height<430 else py;put(s,im,cx,py2);d=ImageDraw.Draw(s)
 addlogo(s,230,1590)
 s.convert('RGB').save('carousel-1.png')
 # slides 2-5
@@ -63,10 +65,10 @@ for i,(n,pth,tx) in enumerate(P):
     slip=slip.rotate(-2.5,resample=Image.BICUBIC,expand=True)
     s.alpha_composite(slip,(W//2-slip.width//2,400))
     ph=700;top=400+slip.height-20+40
-    im=prod(pth,ph)
+    im=prod(pth,ph,900)
     # fit above logo
     maxb=1565
-    if top+ph>maxb: ph=maxb-top;im=prod(pth,ph)
+    if top+ph>maxb: ph=maxb-top;im=prod(pth,ph,900)
     put(s,im,W//2,top)
     addlogo(s,230,1590)
     s.convert('RGB').save(f'carousel-{i+2}.png')
