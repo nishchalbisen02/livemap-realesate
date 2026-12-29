@@ -26,7 +26,7 @@ def put(base,im,cx,top):
 def spaced(d,txt,f,cx,y,sp):
     wd=sum(d.textlength(c,font=f)+sp for c in txt)-sp;x=cx-wd/2
     for c in txt: d.text((x,y),c,font=f,fill=BURG);x+=d.textlength(c,font=f)+sp
-logo=Image.open('../client-originals-2026-12-28/logo/nottasin-logo-gold-badge_IMG_3709.png').convert('RGBA');logo=logo.crop(logo.getbbox())
+logo=Image.open('../client-originals-2026-12-28/logo/nottasin-logo-gold-wordmark_IMG_3708.png').convert('RGBA');logo=logo.crop(logo.getbbox())
 def addlogo(base,w,y):
     l=logo.resize((w,int(logo.height*w/logo.width)),Image.LANCZOS);base.alpha_composite(l,(W//2-w//2,y))
 # slide 1
@@ -45,7 +45,7 @@ for i,(n,pth,tx) in enumerate(P):
     cx=cols[i%2];ny,py=rows[i//2]
     d.text((cx-d.textlength(n,font=fn)/2,ny),n,font=fn,fill=BURG)
     im=prod(pth,430);put(s,im,cx,py);d=ImageDraw.Draw(s)
-addlogo(s,140,1585)
+addlogo(s,230,1590)
 s.convert('RGB').save('carousel-1.png')
 # slides 2-5
 for i,(n,pth,tx) in enumerate(P):
@@ -68,6 +68,6 @@ for i,(n,pth,tx) in enumerate(P):
     maxb=1565
     if top+ph>maxb: ph=maxb-top;im=prod(pth,ph)
     put(s,im,W//2,top)
-    addlogo(s,140,1585)
+    addlogo(s,230,1590)
     s.convert('RGB').save(f'carousel-{i+2}.png')
     print(i+2,top,ph,len(L))
