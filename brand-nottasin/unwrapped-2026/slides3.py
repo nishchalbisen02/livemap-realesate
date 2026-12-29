@@ -103,11 +103,13 @@ save(s,'05-bts')
 s=bgF();d=ImageDraw.Draw(s)
 HD(s,[('WE MOVED INTO','p'),('MORE','p'),('NEIGHBOURHOODS.','b')],'c',size=100,pitch=122)
 d=ImageDraw.Draw(s);block(d,"From online orders to your favourite quick-commerce platforms, finding Notta Sin became a little easier this year.",JB(30),60,560,760,RED,42)
-d.text((60,715),'NEW ON OUR SHELF IN 2026',font=AN(40),fill=MAR)
-for i,nm in enumerate(['ZEPTO','BLINKIT','INSTAMART']):
-    x0=60+i*322;d.rounded_rectangle((x0,775,x0+296,905),radius=28,fill=(255,255,255),outline=MAR,width=4)
-    f=JX(40);d.text((x0+148-d.textlength(nm.title(),font=f)/2,818),nm.title(),font=f,fill=MAR)
-for n,h,r,cx,cy in [('millet-muesli-clean.png',300,-5,170,1160),('milchocs-clean.png',300,3,420,1160),('milbites.png',300,-3,670,1160),('almond-jar.png',270,5,920,1170)]:
+d.text((60,700),'PLATFORMS ONBOARDED IN 2026',font=AN(40),fill=MAR)
+for i,k in enumerate(['blinkit','zepto','instamart']):
+    lg=Image.open(f'assets/logo-{k}.png').convert('RGBA').resize((250,250),Image.LANCZOS)
+    m=Image.new('L',(250,250),0);ImageDraw.Draw(m).rounded_rectangle((0,0,249,249),radius=52,fill=255)
+    lg.putalpha(m);s.alpha_composite(lg,(60+i*310,790))
+    bd=badge([('NEW',0.30),('IN 2026',0.17)],d_px=112,rot=14,fill=MAR,ink=CREAM);putc(s,bd,60+i*310+232,812)
+for n,h,r,cx,cy in [('millet-muesli-clean.png',255,-5,170,1215),('milchocs-clean.png',255,3,420,1215),('milbites.png',255,-3,670,1215),('almond-jar.png',235,5,920,1220)]:
     putc(s,sticker(J[n],h=h,rot=r),cx,cy)
 save(s,'06-reach')
 # ===== 7 chocolate =====
