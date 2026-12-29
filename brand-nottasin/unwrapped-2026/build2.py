@@ -55,7 +55,7 @@ def putc(b,st,cx,cy):
     layer=Image.new('RGBA',(W+2*st.width,H+2*st.height),(0,0,0,0));layer.alpha_composite(st,(int(cx-st.width/2)+st.width,int(cy-st.height/2)+st.height))
     b.alpha_composite(layer.crop((st.width,st.height,st.width+W,st.height+H)))
 logo=load('../client-originals-2026-12-28/logo/nottasin-logo-gold-wordmark_IMG_3708.png');logo=logo.crop(logo.getbbox())
-def addlogo(s,w=190,x=56,y=44,dark=False):
+def addlogo(s,w=140,x=60,y=50,dark=False):
     l=logo.resize((w,int(logo.height*w/logo.width)),Image.LANCZOS)
     if dark:
         pass
