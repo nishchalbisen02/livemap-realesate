@@ -17,6 +17,25 @@ def erase(img,rects):
     mf=cv2.GaussianBlur(m.astype(np.float32)/255,(0,0),6)[...,None]
     # keep fine grain from neighbourhood
     return Image.fromarray(np.clip(a*(1-mf)+bg*mf,0,255).astype(np.uint8))
+
+TARGET=np.array([221,237,237],np.float32)
+def flatten(img,damp=0.45,sig=180):
+    a=np.array(img.convert('RGB')).astype(np.float32);H,W=a.shape[:2]
+    R,G,B=a[...,0],a[...,1],a[...,2];lum=a.mean(2)
+    bgm=((lum>165)&(G-R>=5)&(B-R>=3)&((a.max(2)-a.min(2))<=48)).astype(np.float32)
+    bgm=cv2.erode(bgm,np.ones((9,9),np.uint8))
+    k=4;sm=cv2.resize(a*bgm[...,None],(W//k,H//k),interpolation=cv2.INTER_AREA);sw=cv2.resize(bgm,(W//k,H//k),interpolation=cv2.INTER_AREA)
+    s=sig/k;fld=cv2.GaussianBlur(sm,(0,0),s);wt=cv2.GaussianBlur(sw,(0,0),s)[...,None]
+    fld=fld/np.maximum(wt,1e-3)
+    # fill where no bg info: wide blur fallback
+    far=cv2.GaussianBlur(sm,(0,0),s*4)/np.maximum(cv2.GaussianBlur(sw,(0,0),s*4)[...,None],1e-3)
+    wc=np.clip(wt*4,0,1);fld=fld*wc+far*(1-wc)
+    fld=cv2.resize(fld,(W,H),interpolation=cv2.INTER_CUBIC)
+    out=TARGET+(a-fld)*damp
+    al=cv2.GaussianBlur(bgm,(0,0),5)[...,None]
+    res=a*(1-al)+out*al
+    return Image.fromarray(np.clip(res,0,255).astype(np.uint8))
+
 def draw(img,x,eyebrow,head,sub,btn):
     d=ImageDraw.Draw(img);f=F('jost500',ES);xx=x
     for ch in eyebrow:
@@ -50,5 +69,6 @@ for n,f,rects,x,eb,h,s,b in spec:
     if rects: im=erase(im,rects)
     if n=='2-oil':
         sc=FH/im.height;im=im.resize((round(im.width*sc),FH),Image.LANCZOS).crop((0,0,FW,FH))
+    im=flatten(im)
     by,bw=draw(im,x,eb,h,s,b);print(n,im.size,'button',by,bw)
     im.save(f'finals-5/uniform-{n}.png')
