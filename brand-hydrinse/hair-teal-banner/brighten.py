@@ -13,10 +13,10 @@ out=cv2.cvtColor(np.clip(lab2,0,255).astype(np.uint8),cv2.COLOR_LAB2RGB).astype(
 res=c.astype(np.float32)*(1-m)+out*m
 c=Image.fromarray(np.clip(res,0,255).astype(np.uint8));c.save('base-bright.png')
 d=ImageDraw.Draw(c);F=lambda n,s:ImageFont.truetype(f'/tmp/nb/fonts/{n}.ttf',s)
-TEAL=(48,98,92);G=(70,84,84);x=260
+TEAL=(0, 66, 75);G=(0, 66, 75);x=260
 t="INDIA'S HARD WATER CARE BRAND";xx=x;f=F('jost500',62)
 for ch in t:
-    d.text((xx,280),ch,font=f,fill=(60,106,100));xx+=d.textlength(ch,font=f)+8
+    d.text((xx,280),ch,font=f,fill=TEAL);xx+=d.textlength(ch,font=f)+8
 d.text((x,420),'Better Hair Starts',font=F('fraunces600',172),fill=TEAL)
 d.text((x,592),'At The Source.',font=F('fraunces600',172),fill=TEAL)
 d.text((x,850),'Targeted Care For Hard Water And',font=F('jost400',80),fill=G)
