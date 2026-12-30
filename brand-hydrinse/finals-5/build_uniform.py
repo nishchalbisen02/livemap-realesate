@@ -123,6 +123,8 @@ spec=[
  "WHAT\u2019S INSIDE",["Powered By Peptides","Rooted In Nature"],["A Peptide + Herbal Pre-Wash Scalp","Treatment For A Healthier Scalp","And Stronger Hair."],"Try Renewal"),
 ('4-hero-leaning','1b-hero-both-products-leaning-3840x1600.png',[(230,150,1900,1110),(240,1180,1180,1440)],LX,
  "INDIA\u2019S HARD WATER CARE BRAND",["Better Hair Starts","At The Source."],["Targeted Care For Hard Water And","Everyday City Living."],"Find Your Fix"),
+('6-softener-water','website-banner/slide3-FINAL-desktop-1920x800.png',[(200,240,2050,1000),(180,990,1050,1330)],LX,
+ "INSTANT HARD WATER SOFTENER",["Soft Water In Seconds.","No Filters. No Plumbing."],["Add, Stir, Bathe. It Works In Any Bathroom,","Rented Flat Or Hotel."],"Soften My Water"),
 ('5-hair','hair-teal-banner/base-noText-v2.png',[],LX,
  "INDIA\u2019S HARD WATER CARE BRAND",["Better Hair Starts","At The Source."],["Targeted Care For Hard Water And","Everyday City Living."],"Find Your Fix")]
 for n,f,rects,x,eb,h,s,b in spec:
@@ -132,6 +134,6 @@ for n,f,rects,x,eb,h,s,b in spec:
         CUT=215;im=im.crop((0,CUT,FW,FH));sc=FH/im.height;im=im.resize((round(im.width*sc),FH),Image.LANCZOS);OFF=420;im=im.crop((OFF,0,OFF+FW,FH))
     if n=='2-oil':
         sc=FH/im.height;im=im.resize((round(im.width*sc),FH),Image.LANCZOS).crop((0,0,FW,FH))
-    im=flatten2(im,mist_fn=mist4 if n=='4-hero-leaning' else None)
+    im=flatten2(im,sig=(110 if n=='6-softener-water' else 200),mist_fn=mist4 if n=='4-hero-leaning' else None)
     by,bw=draw(im,x,eb,h,s,b);print(n,im.size,'button',by,bw)
     im.save(f'finals-5/uniform-{n}.png')
