@@ -128,6 +128,8 @@ spec=[
 for n,f,rects,x,eb,h,s,b in spec:
     im=Image.open(f).convert('RGB')
     if rects: im=erase(im,rects)
+    if n=='5-hair':
+        CUT=215;im=im.crop((0,CUT,FW,FH));sc=FH/im.height;im=im.resize((round(im.width*sc),FH),Image.LANCZOS);OFF=420;im=im.crop((OFF,0,OFF+FW,FH))
     if n=='2-oil':
         sc=FH/im.height;im=im.resize((round(im.width*sc),FH),Image.LANCZOS).crop((0,0,FW,FH))
     im=flatten2(im,mist_fn=mist4 if n=='4-hero-leaning' else None)
