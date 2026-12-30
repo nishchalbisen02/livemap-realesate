@@ -1,0 +1,71 @@
+from PIL import Image,ImageDraw,ImageFont,ImageFilter
+import numpy as np,cv2
+from scipy import ndimage as ndi
+F='/tmp/nb/fonts/'
+W,H=2160,2700
+BG=(221,237,237);TEAL=(0,66,75)
+canvas=Image.new('RGB',(W,H),BG)
+# --- bottle cutout
+src=Image.open('sample-bottle-hand/gemini-label-fixed.png').convert('RGB');a=np.array(src).astype(int)
+white=(a.min(2)>=247)
+lab,n=ndi.label(white);edge=set(lab[0,:])|set(lab[-1,:])|set(lab[:,0])|set(lab[:,-1]);edge.discard(0)
+bgm=np.isin(lab,list(edge))
+alpha=(~bgm).astype(np.uint8)*255
+alpha=cv2.morphologyEx(alpha,cv2.MORPH_OPEN,np.ones((3,3),np.uint8))
+alpha=cv2.GaussianBlur(alpha,(0,0),1.1)
+sc=0.95
+sw,sh=int(src.width*sc),int(src.height*sc)
+fg=src.resize((sw,sh),Image.LANCZOS);am=Image.fromarray(alpha).resize((sw,sh),Image.LANCZOS)
+# blend edge colour toward bg to avoid white halo
+fa=np.array(fg).astype(float);m=np.array(am)[...,None]/255.
+fa=fa*m+np.array(BG)*(1-m) if False else fa
+fg=Image.fromarray(fa.astype(np.uint8))
+bx=int(W/2-893*sc)
+by=int(960-175*sc)
+canvas.paste(fg,(bx,by),am)
+d=ImageDraw.Draw(canvas)
+# --- headline
+def ctext(txt,font,y,fill=TEAL,shear=0):
+    w=d.textlength(txt,font=font)
+    if shear:
+        tmp=Image.new('RGBA',(int(w)+200,int(font.size*1.6)),(0,0,0,0));td=ImageDraw.Draw(tmp)
+        td.text((100,10),txt,font=font,fill=fill)
+        tmp=tmp.transform(tmp.size,Image.AFFINE,(1,shear,-shear*tmp.height*0.7,0,1,0),Image.BICUBIC)
+        canvas.paste(tmp,(int((W-tmp.width)/2),y),tmp)
+    else:d.text(((W-w)/2,y),txt,font=font,fill=fill)
+ctext("FIRST IMPRESSIONS ARE IN",ImageFont.truetype(F+'fraunces600.ttf',132),250)
+ctext("From our beta tester",ImageFont.truetype(F+'fraunces.ttf',104),430,shear=0.22)
+# --- bubbles
+BF=ImageFont.truetype(F+'jost500.ttf',56)
+EF=ImageFont.truetype('/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf',109)
+def emoji(ch):
+    t=Image.new('RGBA',(140,140),(0,0,0,0));ImageDraw.Draw(t).text((0,0),ch,font=EF,embedded_color=True);t=t.crop(t.getbbox());return t.resize((int(t.width*56/t.height),56),Image.LANCZOS)
+BUB=(240,234,234)
+def bubble(lines,x,y,tail='l',pad=(54,38),em=None):
+    lh=80
+    E=emoji(em) if em else None
+    w=max(d.textlength(l,font=BF)+(E.width+14 if (E and i==len(lines)-1) else 0) for i,l in enumerate(lines))+pad[0]*2;h=lh*len(lines)+pad[1]*2-14
+    bl=Image.new('RGBA',(int(w)+120,int(h)+60),(0,0,0,0));bd=ImageDraw.Draw(bl)
+    ox,oy=60,10
+    bd.rounded_rectangle((ox,oy,ox+w,oy+h),radius=int(min(h/2,60)),fill=BUB)
+    if tail=='l':bd.polygon([(ox+14,oy+h-34),(ox-52,oy+h+14),(ox+80,oy+h-6)],fill=BUB)
+    else:bd.polygon([(ox+w-14,oy+h-34),(ox+w+52,oy+h+14),(ox+w-80,oy+h-6)],fill=BUB)
+    for i,l in enumerate(lines):bd.text((ox+pad[0],oy+pad[1]-4+i*lh),l,font=BF,fill=(10,10,10))
+    if E:
+        lx=ox+pad[0]+d.textlength(lines[-1],font=BF)+14
+        bl.paste(E,(int(lx),int(oy+pad[1]-4+(len(lines)-1)*lh+2)),E)
+    canvas.paste(bl,(x-ox,y-oy),bl)
+bubble(["My scalp feels so much less","itchy now!"],150,640,em='🥹')
+bubble(["Feels like nighttime hair therapy!"],1050,800,tail='r')
+bubble(["Scalp flakes have reduced!"],100,1010)
+bubble(["Less hair fall while combing"],1190,1190,tail='r',em='👍')
+bubble(["Hair health is so much","better now"],150,1420,em='❤️')
+# --- logo (extracted from earlier approved post)
+lg=Image.open('hydrinse-before-after-hair/split-newlogo-2160x2700.png').convert('RGB').crop((150,100,560,215))
+b=np.array(lg).astype(float);bgc=np.array(lg.getpixel((2,2)),float)
+dist=np.abs(b-bgc).sum(2);al=np.clip((dist-25)/110,0,1)
+logo=Image.new('RGBA',lg.size,TEAL+(0,));logo.putalpha(Image.fromarray((al*255).astype(np.uint8)))
+bb=logo.getbbox();logo=logo.crop(bb);logo=logo.resize((int(logo.width*0.9),int(logo.height*0.9)),Image.LANCZOS)
+canvas.paste(logo,(W-logo.width-110,100),logo)
+canvas.save('insta-beta/hydrinse-beta-tester-post-2160x2700.png')
+canvas.resize((1080,1350),Image.LANCZOS).save('insta-beta/hydrinse-beta-tester-post-1080x1350.png')
