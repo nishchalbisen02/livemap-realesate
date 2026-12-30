@@ -3,10 +3,10 @@ import numpy as np,cv2
 FW,FH=3840,1600
 TEAL=(0,66,75);BTN=(62,125,122)
 F=lambda n,s:ImageFont.truetype(f'/tmp/nb/fonts/{n}.ttf',s)
-HS,SS,ES,ESP=104,60,44,6          # heading, sub, eyebrow sizes, eyebrow letter spacing
-LX,RX=260,2450                    # text column x (left / right banners)
-EY,HY,HSTEP=400,490,122           # eyebrow y, heading y, heading line step
-SUBSTEP=90;BH=150;BGAP=70
+HS,SS,ES,ESP=132,72,54,8          # heading, sub, eyebrow sizes, eyebrow letter spacing
+LX,RX=260,2420                    # text column x (left / right banners)
+HSTEP=152           # eyebrow y, heading y, heading line step
+SUBSTEP=106;BH=178;BGAP=70
 def erase(img,rects):
     a=np.array(img.convert('RGB'));H,W=a.shape[:2]
     m=np.zeros((H,W),np.uint8)
@@ -19,10 +19,18 @@ def erase(img,rects):
     return Image.fromarray(np.clip(a*(1-mf)+bg*mf,0,255).astype(np.uint8))
 
 TARGET=np.array([221,237,237],np.float32)
-def flatten(img,damp=0.45,sig=180):
+def flatten(img,damp=0.45,sig=180,mist=None):
     a=np.array(img.convert('RGB')).astype(np.float32);H,W=a.shape[:2]
     R,G,B=a[...,0],a[...,1],a[...,2];lum=a.mean(2)
-    bgm=((lum>165)&(G-R>=5)&(B-R>=3)&((a.max(2)-a.min(2))<=48)).astype(np.float32)
+    bgm=((lum>165)&(G-R>=5)&(B-R>=3)&((a.max(2)-a.min(2))<=48))
+    mu=cv2.blur(lum,(15,15));sd=np.sqrt(np.maximum(cv2.blur(lum*lum,(15,15))-mu*mu,0))
+    halo=(lum>205)&(lum<241)&((a.max(2)-a.min(2))<=30)&(sd<4.5)
+    if mist is not None:
+        x0,y0,x1,y1,ex=mist;mm=np.zeros(lum.shape,bool);mm[y0:y1,x0:x1]=True
+        for (a0,b0,a1,b1) in ex: mm[b0:b1,a0:a1]=False
+        mist_px=mm&((a.max(2)-a.min(2))<=32)&(lum>196)
+        bgm=bgm|halo|mist_px
+    bgm=(bgm|halo).astype(np.float32)
     bgm=cv2.erode(bgm,np.ones((9,9),np.uint8))
     k=4;sm=cv2.resize(a*bgm[...,None],(W//k,H//k),interpolation=cv2.INTER_AREA);sw=cv2.resize(bgm,(W//k,H//k),interpolation=cv2.INTER_AREA)
     s=sig/k;fld=cv2.GaussianBlur(sm,(0,0),s);wt=cv2.GaussianBlur(sw,(0,0),s)[...,None]
@@ -37,26 +45,30 @@ def flatten(img,damp=0.45,sig=180):
     return Image.fromarray(np.clip(res,0,255).astype(np.uint8))
 
 def draw(img,x,eyebrow,head,sub,btn):
-    d=ImageDraw.Draw(img);f=F('jost500',ES);xx=x
+    d=ImageDraw.Draw(img)
+    G1,G2,G3=70,60,80
+    hgt=ES+G1+len(head)*HSTEP+G2+len(sub)*SUBSTEP+G3+BH
+    top=int((FH-hgt)/2)+6
+    f=F('jost500',ES);xx=x;EYy=top
     for ch in eyebrow:
-        d.text((xx,EY),ch,font=f,fill=TEAL);xx+=d.textlength(ch,font=f)+ESP
-    y=HY
+        d.text((xx,EYy),ch,font=f,fill=TEAL);xx+=d.textlength(ch,font=f)+ESP
+    y=EYy+ES+G1
     for t in head:
         d.text((x,y),t,font=F('fraunces600',HS),fill=TEAL);y+=HSTEP
-    y+=45
+    y+=G2-12
     for t in sub:
         d.text((x,y),t,font=F('jost400',SS),fill=TEAL);y+=SUBSTEP
-    by=y+BGAP-SUBSTEP+60
-    fb=F('jost500',58);tw=d.textlength(btn,font=fb);bw=int(tw+70+140+20)
+    by=int(y+G3-26)
+    fb=F('jost500',66);tw=d.textlength(btn,font=fb);bw=int(tw+80+50+90)
     d.rounded_rectangle((x,by,x+bw,by+BH),radius=BH//2,fill=BTN)
-    d.text((x+70,by+BH/2),btn,font=fb,fill='white',anchor='lm')
-    ax=x+70+tw+45;ay=by+BH/2
-    d.line((ax,ay,ax+42,ay),fill='white',width=7);d.line((ax+22,ay-18,ax+44,ay),fill='white',width=7);d.line((ax+22,ay+18,ax+44,ay),fill='white',width=7)
+    d.text((x+80,by+BH/2),btn,font=fb,fill='white',anchor='lm')
+    ax=x+80+tw+42;ay=by+BH/2
+    d.line((ax,ay,ax+48,ay),fill='white',width=8);d.line((ax+26,ay-21,ax+50,ay),fill='white',width=8);d.line((ax+26,ay+21,ax+50,ay),fill='white',width=8)
     return by,bw
 spec=[
 ('1-softener','3-softener-banner-GEMINI-label-fixed-whitecap-3840x1600.png',[(230,260,2100,1110),(240,1150,1290,1400)],LX,
  "INSTANT HARD WATER SOFTENER",["Soft Water In Seconds.","No Filters. No Plumbing."],["Add, Stir, Bathe. It Works In Any Bathroom,","Rented Flat Or Hotel."],"Shop Water Softener"),
-('2-oil','10-oil-banner-ingredient-circles-3840x1400.png',[(1880,200,3800,960),(1890,970,2600,1170)],RX,
+('2-oil','10-oil-banner-ingredient-circles-3840x1400.png',[(1880,200,3800,960),(1890,970,2600,1170)],2200,
  "NEW · RENEWAL PRE-WASH TREATMENT",["Hard Water Hits Your","Scalp. Renewal Helps It","Recover."],["Calms Dandruff And Itch, And Helps","Strengthen Hair Against Breakage"],"Try Renewal"),
 ('3-flatlay','11-ingredients-flatlay-banner-3840x1600.png',[(2430,250,3800,1060),(2440,1120,3150,1320)],RX,
  "WHAT\u2019S INSIDE",["Powered By Peptides","Rooted In Nature"],["A Peptide + Herbal Pre-Wash Scalp","Treatment For A Healthier Scalp","And Stronger Hair."],"Try Renewal"),
@@ -69,6 +81,6 @@ for n,f,rects,x,eb,h,s,b in spec:
     if rects: im=erase(im,rects)
     if n=='2-oil':
         sc=FH/im.height;im=im.resize((round(im.width*sc),FH),Image.LANCZOS).crop((0,0,FW,FH))
-    im=flatten(im)
+    im=flatten(im,mist=(2150,0,3010,1300,[(2610,100,2850,500)]),damp=0.1) if n=='4-hero-leaning' else flatten(im)
     by,bw=draw(im,x,eb,h,s,b);print(n,im.size,'button',by,bw)
     im.save(f'finals-5/uniform-{n}.png')
