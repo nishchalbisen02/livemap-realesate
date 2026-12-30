@@ -19,7 +19,7 @@ def erase(img,rects):
     return Image.fromarray(np.clip(a*(1-mf)+bg*mf,0,255).astype(np.uint8))
 
 TARGET=np.array([221,237,237],np.float32)
-def flatten(img,damp=0.45,sig=180,mist=None):
+def flatten(img,damp=0.45,sig=180,mist=None,extra=None):
     a=np.array(img.convert('RGB')).astype(np.float32);H,W=a.shape[:2]
     R,G,B=a[...,0],a[...,1],a[...,2];lum=a.mean(2)
     bgm=((lum>165)&(G-R>=5)&(B-R>=3)&((a.max(2)-a.min(2))<=48))
@@ -30,6 +30,7 @@ def flatten(img,damp=0.45,sig=180,mist=None):
         for (a0,b0,a1,b1) in ex: mm[b0:b1,a0:a1]=False
         mist_px=mm&((a.max(2)-a.min(2))<=32)&(lum>196)
         bgm=bgm|halo|mist_px
+    if extra is not None: bgm=bgm|extra
     bgm=(bgm|halo).astype(np.float32)
     bgm=cv2.erode(bgm,np.ones((9,9),np.uint8))
     k=4;sm=cv2.resize(a*bgm[...,None],(W//k,H//k),interpolation=cv2.INTER_AREA);sw=cv2.resize(bgm,(W//k,H//k),interpolation=cv2.INTER_AREA)
@@ -43,6 +44,18 @@ def flatten(img,damp=0.45,sig=180,mist=None):
     al=cv2.GaussianBlur(bgm,(0,0),5)[...,None]
     res=a*(1-al)+out*al
     return Image.fromarray(np.clip(res,0,255).astype(np.uint8))
+
+
+def foam_mask(img):
+    a=np.array(img.convert('RGB')).astype(np.float32);H,W=a.shape[:2];lum=a.mean(2);sat=a.max(2)-a.min(2)
+    obj=((sat>=45)&(lum<226)).astype(np.uint8)
+    obj=cv2.morphologyEx(obj,cv2.MORPH_CLOSE,np.ones((31,31),np.uint8))
+    ff=obj.copy();m=np.zeros((H+2,W+2),np.uint8);cv2.floodFill(ff,m,(0,0),2)
+    sil=((ff!=2)|(obj>0)).astype(np.uint8)
+    sil=cv2.dilate(sil,np.ones((9,9),np.uint8))
+    for (x0,y0,x1,y1) in [(2590,80,2900,500),(3010,110,3320,420)]: sil[y0:y1,x0:x1]=1   # caps
+    reg=np.zeros((H,W),bool);reg[:,2100:]=True
+    return reg&(sil==0)&(sat<=34)&(lum>196)
 
 def draw(img,x,eyebrow,head,sub,btn):
     d=ImageDraw.Draw(img)
@@ -81,6 +94,10 @@ for n,f,rects,x,eb,h,s,b in spec:
     if rects: im=erase(im,rects)
     if n=='2-oil':
         sc=FH/im.height;im=im.resize((round(im.width*sc),FH),Image.LANCZOS).crop((0,0,FW,FH))
-    im=flatten(im,mist=(2150,0,3010,1300,[(2610,100,2850,500)]),damp=0.1) if n=='4-hero-leaning' else flatten(im)
+    if n=='4-hero-leaning':
+        im=flatten(im,damp=0.1,extra=foam_mask(im))
+    elif n in ('2-oil','3-flatlay'):
+        im=flatten(im,damp=1.0,sig=420)
+    else: im=flatten(im)
     by,bw=draw(im,x,eb,h,s,b);print(n,im.size,'button',by,bw)
     im.save(f'finals-5/uniform-{n}.png')
