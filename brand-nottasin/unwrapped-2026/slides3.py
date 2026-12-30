@@ -96,8 +96,8 @@ d=ImageDraw.Draw(s);y=block(d,"Creating delicious food without added sugar is ea
 block(d,"Some recipes took us back to the drawing board. Others took us back to the kitchen. But compromising on taste was never an option.",JB(26),60,y+10,640,RED,36)
 def ph(path,box,w,rot):
     im=Image.open(path).convert('RGBA').crop(box);im=im.resize((w,int(im.height*w/im.width)),Image.LANCZOS);return sticker(im,rot=rot,ol=14)
-putc(s,ph('assets/stock/p6036020.jpg',(40,0,1360,1700),380,-5),250,1085)
-putc(s,ph('assets/stock/p6035317.jpg',(180,0,1260,933),400,6),760,1130)
+putc(s,ph('assets/bts-lab-1.png',(0,0,1122,1402),370,-4),255,1090)
+putc(s,ph('assets/bts-lab-2.png',(0,0,1254,1254),380,5),775,1105)
 save(s,'05-bts')
 # ===== 6 reach =====
 s=bgF();d=ImageDraw.Draw(s)
