@@ -46,6 +46,42 @@ def flatten(img,damp=0.45,sig=180,mist=None,extra=None):
     return Image.fromarray(np.clip(res,0,255).astype(np.uint8))
 
 
+
+def flatten2(img,sig=200,mist_fn=None):
+    a=np.array(img.convert('RGB')).astype(np.float32);H,W=a.shape[:2]
+    R,G,B=a[...,0],a[...,1],a[...,2];lum=a.mean(2);sat=a.max(2)-a.min(2)
+    strict=((lum>165)&(lum<236)&(G-R>=5)&(B-R>=3)&(sat<=48)).astype(np.float32)
+    strict=cv2.erode(strict,np.ones((7,7),np.uint8))
+    k=4;sm=cv2.resize(a*strict[...,None],(W//k,H//k),interpolation=cv2.INTER_AREA);sw=cv2.resize(strict,(W//k,H//k),interpolation=cv2.INTER_AREA)
+    s_=sig/k;fld=cv2.GaussianBlur(sm,(0,0),s_);wt=cv2.GaussianBlur(sw,(0,0),s_)[...,None]
+    far=cv2.GaussianBlur(sm,(0,0),s_*4)/np.maximum(cv2.GaussianBlur(sw,(0,0),s_*4)[...,None],1e-3)
+    fld=fld/np.maximum(wt,1e-3);wc=np.clip(wt*4,0,1);fld=fld*wc+far*(1-wc)
+    fld=cv2.resize(fld,(W,H),interpolation=cv2.INTER_CUBIC)
+    delta=TARGET-fld
+    wide=((lum>150)&(sat<=58)).astype(np.float32)
+    wbg=cv2.GaussianBlur(cv2.erode(wide,np.ones((5,5),np.uint8)),(0,0),4)[...,None]
+    wl=np.clip((238-lum)/8,0,1)[...,None]
+    out=a+delta*wbg*wl
+    if mist_fn is not None:
+        m=mist_fn(a).astype(np.float32);m=cv2.GaussianBlur(m,(0,0),2.5)[...,None]
+        out=out*(1-m)+(TARGET+(out-fld)*0.0)*m
+    return Image.fromarray(np.clip(out,0,255).astype(np.uint8))
+def mist4(a):
+    H,W=a.shape[:2];lum=a.mean(2);sat=a.max(2)-a.min(2)
+    obj=((sat>=45)&(lum<226)).astype(np.uint8)
+    obj=cv2.morphologyEx(obj,cv2.MORPH_CLOSE,np.ones((31,31),np.uint8))
+    ff=obj.copy();m=np.zeros((H+2,W+2),np.uint8);cv2.floodFill(ff,m,(0,0),2)
+    sil=((ff!=2)|(obj>0)).astype(np.uint8);sil=cv2.dilate(sil,np.ones((9,9),np.uint8))
+    white=((lum>=238)&(sat<=16)).astype(np.uint8)
+    n,lab,st,_=cv2.connectedComponentsWithStats(white)
+    caps=np.zeros((H,W),np.uint8)
+    for i in range(1,n):
+        if st[i,4]>6000: caps[lab==i]=1
+    caps=cv2.dilate(caps,np.ones((13,13),np.uint8))
+    for (x0,y0,x1,y1) in [(2570,60,2950,530),(2980,80,3360,450)]: caps[y0:y1,x0:x1]=1
+    reg=np.zeros((H,W),bool);reg[:,2100:]=True
+    return reg&(sil==0)&(caps==0)&(sat<=34)&(lum>196)
+
 def foam_mask(img):
     a=np.array(img.convert('RGB')).astype(np.float32);H,W=a.shape[:2];lum=a.mean(2);sat=a.max(2)-a.min(2)
     obj=((sat>=45)&(lum<226)).astype(np.uint8)
@@ -94,10 +130,6 @@ for n,f,rects,x,eb,h,s,b in spec:
     if rects: im=erase(im,rects)
     if n=='2-oil':
         sc=FH/im.height;im=im.resize((round(im.width*sc),FH),Image.LANCZOS).crop((0,0,FW,FH))
-    if n=='4-hero-leaning':
-        im=flatten(im,damp=0.1,extra=foam_mask(im))
-    elif n in ('2-oil','3-flatlay'):
-        im=flatten(im,damp=1.0,sig=420)
-    else: im=flatten(im)
+    im=flatten2(im,mist_fn=mist4 if n=='4-hero-leaning' else None)
     by,bw=draw(im,x,eb,h,s,b);print(n,im.size,'button',by,bw)
     im.save(f'finals-5/uniform-{n}.png')
