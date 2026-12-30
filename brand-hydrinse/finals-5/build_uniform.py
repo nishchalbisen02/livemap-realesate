@@ -123,8 +123,8 @@ spec=[
  "WHAT\u2019S INSIDE",["Powered By Peptides","Rooted In Nature"],["A Peptide + Herbal Pre-Wash Scalp","Treatment For A Healthier Scalp","And Stronger Hair."],"Try Renewal"),
 ('4-hero-leaning','1b-hero-both-products-leaning-3840x1600.png',[(230,150,1900,1110),(240,1180,1180,1440)],LX,
  "INDIA\u2019S HARD WATER CARE BRAND",["Better Hair Starts","At The Source."],["Targeted Care For Hard Water And","Everyday City Living."],"Find Your Fix"),
-('6-softener-water','website-banner/slide3-FINAL-desktop-1920x800.png',[(200,240,2050,1000),(180,990,1050,1330)],LX,
- "INSTANT HARD WATER SOFTENER",["Soft Water In Seconds.","No Filters. No Plumbing."],["Add, Stir, Bathe. It Works In Any Bathroom,","Rented Flat Or Hotel."],"Soften My Water"),
+('6-softener-water','finals-5/src-softener-whitecap.png',[(200,250,2100,1080),(200,1100,1330,1380)],LX,
+ "INSTANT HARD WATER SOFTENER",["Soft Water In Seconds.","No Filters. No Plumbing."],["Add, Stir, Bathe. It Works In Any Bathroom,","Rented Flat Or Hotel."],"Shop Water Softener"),
 ('5-hair','hair-teal-banner/base-noText-v2.png',[],LX,
  "INDIA\u2019S HARD WATER CARE BRAND",["Better Hair Starts","At The Source."],["Targeted Care For Hard Water And","Everyday City Living."],"Find Your Fix")]
 for n,f,rects,x,eb,h,s,b in spec:
