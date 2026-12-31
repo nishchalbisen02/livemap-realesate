@@ -33,8 +33,8 @@ def ctext(txt,font,y,fill=TEAL,shear=0):
         tmp=tmp.transform(tmp.size,Image.AFFINE,(1,shear,-shear*tmp.height*0.7,0,1,0),Image.BICUBIC)
         canvas.paste(tmp,(int((W-tmp.width)/2),y),tmp)
     else:d.text(((W-w)/2,y),txt,font=font,fill=fill)
-ctext("FIRST IMPRESSIONS ARE IN",ImageFont.truetype(F+'fraunces600.ttf',132),250)
-ctext("From our beta tester",ImageFont.truetype(F+'fraunces.ttf',104),430,shear=0.22)
+ctext("First Impressions Are In",ImageFont.truetype(F+'fraunces600.ttf',160),230)
+ctext("From our beta tester",ImageFont.truetype(F+'fraunces400i.ttf',112),450)
 # --- bubbles
 BF=ImageFont.truetype(F+'jost500.ttf',56)
 EF=ImageFont.truetype('/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf',109)
@@ -67,8 +67,22 @@ def bubble(lines,x,y,tail='l',pad=(54,38),em=None):
 bubble(["My scalp feels so much less","itchy now!"],150,640,em='🥹')
 bubble(["Feels like nighttime hair therapy!"],1050,800,tail='r')
 bubble(["Scalp flakes have reduced!"],100,1010)
-bubble(["Less hair fall while combing"],1190,1190,tail='r',em='👍')
+bubble(["Less hair fall while combing"],1122,1025,tail='r',em='👍')
 bubble(["Hair health is so much","better now"],150,1420,em='❤️')
+import math
+AF=ImageFont.truetype(F+'fraunces.ttf',58)
+def arc_text(txt,cx,cy,R,th0,th1,track=6):
+    widths=[d.textlength(c,font=AF)+track for c in txt];tot=sum(widths)
+    pos=0
+    for c,wc in zip(txt,widths):
+        t=(pos+wc/2)/tot;th=math.radians(th0+(th1-th0)*t);pos+=wc
+        px,py=cx+R*math.cos(th),cy+R*math.sin(th)
+        tx,ty=-math.sin(th),math.cos(th);phi=math.degrees(math.atan2(-ty,tx))
+        g=Image.new('RGBA',(160,160),(0,0,0,0));ImageDraw.Draw(g).text((80,80),c,font=AF,fill=TEAL,anchor='mm')
+        g=g.rotate(phi,resample=Image.BICUBIC);canvas.paste(g,(int(px-80),int(py-80)),g)
+AX,CY,RR=1085,2480,500
+arc_text("YOUR TURN SOON!!",AX,CY,RR,165,232)
+arc_text("YOUR TURN SOON!!",AX,CY,RR,-52,15)
 # --- logo (extracted from earlier approved post)
 lg=Image.open('hydrinse-before-after-hair/split-newlogo-2160x2700.png').convert('RGB').crop((150,100,560,215))
 b=np.array(lg).astype(float);bgc=np.array(lg.getpixel((2,2)),float)
