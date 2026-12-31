@@ -75,7 +75,7 @@ def stars_cluster(img):
 def logo(img):
     lg=Image.open('/home/user/livemap-realesate/brand-nottasin/perfect-bite/NOTTASIN-logo-flat-gold-transparent.png').convert('RGBA');lg=lg.crop(lg.getbbox())
     m=lg
-    lw=210;m=m.resize((lw,int(m.height*lw/m.width)),Image.LANCZOS);img.alpha_composite(m,(100,H-60-m.height))
+    lw=210;m=m.resize((lw,int(m.height*lw/m.width)),Image.LANCZOS);img.alpha_composite(m,(100,130-m.height//2))
 OUT='/home/user/livemap-realesate/brand-nottasin/new-year-calendar-v2/slides';os.makedirs(OUT,exist_ok=True)
 R=["I’m finally moving on and blocking my ex.","I’m starting my fitness journey from 1st January.","I’ll attend college regularly and study harder.","No more junk food. Only healthy eating!","I’ll complete 10K steps every single day.","Less scrolling, more living. I’m cutting down on screen time!"]
 def st(img,spr,x,y,sc,a=0,**k):
