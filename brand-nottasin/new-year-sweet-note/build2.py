@@ -3,17 +3,25 @@ import numpy as np,cv2,math,random
 F='/tmp/nb/fonts/'
 sc=Image.open('new-year-sweet-note/gemini-scene2.png').convert('RGB');W,H=sc.size;K=W/1598
 a=cv2.cvtColor(np.array(sc),cv2.COLOR_RGB2BGR)
-# --- remove Gemini sparkle
-m=np.zeros(a.shape[:2],np.uint8);cx,cy,r=1678,2123,52
-pts=[(cx+(r if i%2==0 else r*0.36)*math.cos(-math.pi/2+i*math.pi/4),cy+(r if i%2==0 else r*0.36)*math.sin(-math.pi/2+i*math.pi/4)) for i in range(8)]
-cv2.fillPoly(m,[np.array(pts,np.int32)],255)
-m=cv2.dilate(m,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9)))
-src=a.copy();inp=cv2.inpaint(a,m,4,cv2.INPAINT_TELEA).astype(np.float32)
-ring=(cv2.dilate(m,np.ones((41,41),np.uint8))>0)&(m==0)
-hf=src.astype(np.float32)-cv2.GaussianBlur(src.astype(np.float32),(0,0),2);sd=hf[ring].std()
-inp=inp+np.random.default_rng(1).normal(0,sd*0.9,inp.shape).astype(np.float32)[...,:1]
-fm=cv2.GaussianBlur(m,(0,0),2.5).astype(np.float32)[...,None]/255
-a=(src*(1-fm)+inp*fm).clip(0,255).astype(np.uint8)
+# --- remove Gemini sparkle (low-freq fill from outside + borrowed high-freq texture)
+cx,cy,R=1678,2128,54
+yy,xx=np.mgrid[0:a.shape[0],0:a.shape[1]]
+X=(xx-cx)/R;Y=(yy-cy)/R
+star=((np.abs(X)**0.6+np.abs(Y)**0.6)<=1.0).astype(np.uint8)
+mk=cv2.dilate(star,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(15,15)))
+f=a.astype(np.float32);ok=(1-mk).astype(np.float32)
+y0,y1,x0,x1=cy-110,cy+110,cx-110,cx+100
+sub=f[y0:y1,x0:x1];okc=ok[y0:y1,x0:x1]
+low=cv2.GaussianBlur(sub*okc[...,None],(0,0),9)/np.maximum(cv2.GaussianBlur(okc,(0,0),9)[...,None],1e-3)
+# borrow texture from patch 150px above-left (same floor)
+dy,dx=-150,-30
+pt=f[y0+dy:y1+dy,x0+dx:x1+dx];hp=pt-cv2.GaussianBlur(pt,(0,0),5)
+fill=low+hp*0.9
+fm=cv2.GaussianBlur(mk[y0:y1,x0:x1].astype(np.float32),(0,0),3)[...,None]
+fm=np.clip(fm*1.15,0,1)
+f[y0:y1,x0:x1]=sub*(1-fm)+fill*fm
+a=f.clip(0,255).astype(np.uint8)
+Image.fromarray(cv2.cvtColor(a,cv2.COLOR_BGR2RGB)).crop((1450,1900,1790,2240)).resize((680,680)).save('/tmp/nb/b.png')
 img=Image.fromarray(cv2.cvtColor(a,cv2.COLOR_BGR2RGB)).convert('RGBA')
 # --- top tint like reference (darker greige so cream text reads)
 g=np.zeros((H,W,4),np.uint8);grad=np.clip(1-np.arange(H)/(H*0.30),0,1)**1.3
@@ -100,24 +108,6 @@ d.text((rx-w2,y2),t2,font=f2,fill=CREAM)
 lg=Image.open('perfect-bite/NOTTASIN-logo-flat-gold-transparent.png').convert('RGBA')
 lg=lg.crop(lg.getbbox());lw=int(W*0.15);lg=lg.resize((lw,int(lg.height*lw/lg.width)),Image.LANCZOS)
 img.alpha_composite(lg,(int(W*0.845)-lw//2,int(H*0.022)))
-# --- bottom garland with bells
-gx0,gx1,gy=int(W*0.30),int(W*0.70),int(H*0.958)
-GR=(70,104,74,255)
-d=ImageDraw.Draw(img)
-pts=curve((gx0,gy-6),((gx0+gx1)/2,gy+22),(gx1,gy-6),60)
-d.line(pts,fill=GR,width=int(5*S))
-random.seed(3)
-for i in range(0,61,5):
-    x,y=pts[i]
-    for sgn in (-1,1):
-        d.ellipse((x-int(20*S)+sgn*int(6*S),y+(sgn*int(11*S))-int(7*S),x+int(20*S)+sgn*int(6*S),y+(sgn*int(11*S))+int(7*S)),fill=GR)
-    if i%10==0:d.ellipse((x-int(6*S),y-int(6*S),x+int(6*S),y+int(6*S)),fill=(190,40,45,255))
-def bell(cx,cy,s):
-    GOLD=(222,172,54,255);DK=(160,110,20,255)
-    d.polygon([(cx-s*0.9,cy+s),(cx-s*0.6,cy-s*0.2),(cx,cy-s),(cx+s*0.6,cy-s*0.2),(cx+s*0.9,cy+s)],fill=GOLD)
-    d.ellipse((cx-s*0.95,cy+s*0.75,cx+s*0.95,cy+s*1.25),fill=GOLD);d.ellipse((cx-s*0.16,cy+s*1.05,cx+s*0.16,cy+s*1.37),fill=DK)
-    d.polygon([(cx-s*0.3,cy-s*0.6),(cx-s*0.1,cy-s*0.6),(cx-s*0.4,cy+s*0.9),(cx-s*0.6,cy+s*0.9)],fill=(250,215,120,255))
-bm=(gx0+gx1)//2;bell(bm-int(48*S),gy-int(14*S),int(42*S));bell(bm+int(48*S),gy-int(14*S),int(42*S))
 out=img.convert('RGB')
 out.save('new-year-sweet-note/nottasin-new-year-post-v2-4x5.png')
 out.resize((1080,1350),Image.LANCZOS).save('new-year-sweet-note/nottasin-new-year-post-v2-1080x1350.png')
