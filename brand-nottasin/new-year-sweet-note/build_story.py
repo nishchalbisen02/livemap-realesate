@@ -96,7 +96,7 @@ def fit(txt,fontfile,target):
         if d.textlength(txt,font=f)>=target:return f
         sz+=2
 rx=int(W*0.935);f1=fit("END THE YEAR ON",'jakarta800.ttf',int(W*0.62))
-t1="END THE YEAR ON";w1=d.textlength(t1,font=f1)
+t1="START THE YEAR ON";w1=d.textlength(t1,font=f1)
 y1=560
 d.text((rx-w1,y1),t1,font=f1,fill=MAROON)
 f2=ImageFont.truetype(F+'jakarta700.ttf',f1.size)
