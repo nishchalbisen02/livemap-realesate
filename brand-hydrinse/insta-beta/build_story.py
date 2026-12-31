@@ -70,7 +70,7 @@ def bubble(lines,x,y,tail='l',pad=(54,38),em=None):
 bubble(["My scalp feels so much less","itchy now!"],150,1000,em='🥹')
 bubble(["Feels like nighttime hair therapy!"],1050,1130,tail='r')
 bubble(["Scalp flakes have reduced!"],100,1500)
-bubble(["Less hair fall while combing"],1215,1560,tail='r',em='👍')
+bubble(["Less hair fall while combing"],1128,1565,tail='r',em='👍')
 bubble(["Hair health is so much","better now"],150,1950,em='❤️')
 
 import math
