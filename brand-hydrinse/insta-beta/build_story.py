@@ -65,8 +65,8 @@ bubble(["Less hair fall while combing"],1190,1330,tail='r',em='👍')
 bubble(["Hair health is so much","better now"],150,1950,em='❤️')
 
 import math
-AF=ImageFont.truetype(F+'fraunces.ttf',46)
-def arc_text(txt,cx,cy,R,th0,th1,track=4):
+AF=ImageFont.truetype(F+'fraunces.ttf',68)
+def arc_text(txt,cx,cy,R,th0,th1,track=6):
     widths=[d.textlength(c,font=AF)+track for c in txt];tot=sum(widths)
     pos=0
     for c,wc in zip(txt,widths):
@@ -75,9 +75,9 @@ def arc_text(txt,cx,cy,R,th0,th1,track=4):
         tx,ty=-math.sin(th),math.cos(th);phi=math.degrees(math.atan2(-ty,tx))
         g=Image.new('RGBA',(160,160),(0,0,0,0));ImageDraw.Draw(g).text((80,80),c,font=AF,fill=TEAL,anchor='mm')
         g=g.rotate(phi,resample=Image.BICUBIC);canvas.paste(g,(int(px-80),int(py-80)),g)
-AX,CY,RR=1085,3380,610
-arc_text("YOUR TURN SOON!!",AX,CY,RR,160,218)
-arc_text("YOUR TURN SOON!!",AX,CY,RR,-38,20)
+AX,CY,RR=1085,3420,620
+arc_text("YOUR TURN SOON!!",AX,CY,RR,153,227)
+arc_text("YOUR TURN SOON!!",AX,CY,RR,-47,27)
 # --- logo (extracted from earlier approved post)
 lg=Image.open('hydrinse-before-after-hair/split-newlogo-2160x2700.png').convert('RGB').crop((150,100,560,215))
 b=np.array(lg).astype(float);bgc=np.array(lg.getpixel((2,2)),float)
