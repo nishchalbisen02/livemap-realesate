@@ -6,7 +6,7 @@ W,H=2160,3840
 BG=(221,237,237);TEAL=(0,66,75)
 canvas=Image.new('RGB',(W,H),BG)
 # --- bottle cutout
-src=Image.open('sample-bottle-hand/gemini-label-fixed.png').convert('RGB');a=np.array(src).astype(int)
+src=Image.open('sample-bottle-hand/gemini-label-blurred.png').convert('RGB');a=np.array(src).astype(int)
 white=(a.min(2)>=247)
 lab,n=ndi.label(white);edge=set(lab[0,:])|set(lab[-1,:])|set(lab[:,0])|set(lab[:,-1]);edge.discard(0)
 bgm=np.isin(lab,list(edge))
@@ -70,7 +70,7 @@ def bubble(lines,x,y,tail='l',pad=(54,38),em=None):
 bubble(["My scalp feels so much less","itchy now!"],150,1000,em='🥹')
 bubble(["Feels like nighttime hair therapy!"],1050,1130,tail='r')
 bubble(["Scalp flakes have reduced!"],100,1500)
-bubble(["Less hair fall while combing"],1128,1565,tail='r',em='👍')
+bubble(["Less hair on comb while brushing"],1128,1565,tail='r',em='👍')
 bubble(["Hair health is so much","better now"],150,1950,em='❤️')
 
 import math
