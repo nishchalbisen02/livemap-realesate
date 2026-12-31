@@ -43,7 +43,7 @@ BF=ImageFont.truetype(F+'jost500.ttf',56)
 EF=ImageFont.truetype('/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf',109)
 def emoji(ch):
     t=Image.new('RGBA',(140,140),(0,0,0,0));ImageDraw.Draw(t).text((0,0),ch,font=EF,embedded_color=True);t=t.crop(t.getbbox());return t.resize((int(t.width*56/t.height),56),Image.LANCZOS)
-BUB=(240,234,234)
+BUB=(255,255,255)
 def bubble(lines,x,y,tail='l',pad=(54,38),em=None):
     lh=80
     E=emoji(em) if em else None
@@ -51,12 +51,21 @@ def bubble(lines,x,y,tail='l',pad=(54,38),em=None):
     bl=Image.new('RGBA',(int(w)+120,int(h)+60),(0,0,0,0));bd=ImageDraw.Draw(bl)
     ox,oy=60,10
     bd.rounded_rectangle((ox,oy,ox+w,oy+h),radius=int(min(h/2,60)),fill=BUB)
-    if tail=='l':bd.polygon([(ox+14,oy+h-34),(ox-52,oy+h+14),(ox+80,oy+h-6)],fill=BUB)
-    else:bd.polygon([(ox+w-14,oy+h-34),(ox+w+52,oy+h+14),(ox+w-80,oy+h-6)],fill=BUB)
+    def bez(p0,p1,p2,n=14):
+        return [((1-t)**2*p0[0]+2*(1-t)*t*p1[0]+t*t*p2[0],(1-t)**2*p0[1]+2*(1-t)*t*p1[1]+t*t*p2[1]) for t in [i/n for i in range(n+1)]]
+    if tail=='l':
+        bx0,by0=ox,oy+h
+        pts=[(bx0+8,by0-70)]+bez((bx0+8,by0-70),(bx0+6,by0-8),(bx0-44,by0+12))+bez((bx0-44,by0+12),(bx0+30,by0+14),(bx0+90,by0-14))[1:]
+    else:
+        bx0,by0=ox+w,oy+h
+        pts=[(bx0-8,by0-70)]+bez((bx0-8,by0-70),(bx0-6,by0-8),(bx0+44,by0+12))+bez((bx0+44,by0+12),(bx0-30,by0+14),(bx0-90,by0-14))[1:]
+    bd.polygon(pts,fill=BUB)
     for i,l in enumerate(lines):bd.text((ox+pad[0],oy+pad[1]-4+i*lh),l,font=BF,fill=(10,10,10))
     if E:
         lx=ox+pad[0]+d.textlength(lines[-1],font=BF)+14
         bl.paste(E,(int(lx),int(oy+pad[1]-4+(len(lines)-1)*lh+2)),E)
+    sh=Image.new('RGBA',bl.size,(0,0,0,0));sh.putalpha(bl.getchannel('A').point(lambda v:int(v*0.10)));sh=sh.filter(ImageFilter.GaussianBlur(10))
+    canvas.paste(sh,(x-ox,y-oy+8),sh)
     canvas.paste(bl,(x-ox,y-oy),bl)
 bubble(["My scalp feels so much less","itchy now!"],150,1000,em='🥹')
 bubble(["Feels like nighttime hair therapy!"],1050,1130,tail='r')
