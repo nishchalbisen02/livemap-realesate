@@ -21,6 +21,7 @@ class T:
     def font(s,name,size):return ImageFont.truetype(F+name,int(size*SS))
     def done(s):return s.im.resize((s.w,s.h),Image.LANCZOS)
 def face(t,cx,cy,sc=1.0,col=CHOC):
+    return
     e=14*sc
     for dx in (-34*sc,34*sc):
         t.ell((cx+dx-e/2,cy-e*0.7,cx+dx+e/2,cy+e*0.7),fill=col)
@@ -28,7 +29,7 @@ def face(t,cx,cy,sc=1.0,col=CHOC):
         t.ell((cx+dx*1.55-14*sc,cy+10*sc,cx+dx*1.55+14*sc,cy+26*sc),fill=PINK+(200,))
     t.arc((cx-16*sc,cy-6*sc,cx+16*sc,cy+20*sc),20,160,4.5*sc,col)
 def rot(im,a):return im.rotate(a,expand=True,resample=Image.BICUBIC)
-def star(col,w=300,hl=True):
+def star(col,w=300,hl=False):
     t=T(w,w);cx=cy=w/2;R=w*0.44;pts=[]
     for i in range(10):
         r=R if i%2==0 else R*0.46;a=-math.pi/2+i*math.pi/5;pts.append((cx+r*math.cos(a),cy+r*math.sin(a)))
@@ -47,7 +48,7 @@ def tag2027(w=520):
 def clip_tag(w=360):
     t=T(w,w)
     t.rr((60,120,w-40,w-90),24,CREAM);t.rr((60,120,w-40,w-90),24,None,GOLD,5)
-    col=(120,150,190)
+    col=(214,176,98)
     t.rr((110,30,190,300),40,None,col,14);t.rr((140,70,160,250),12,None,col,12)
     t.d.rectangle((95*SS,25*SS,205*SS,70*SS),fill=(0,0,0,0)) 
     t.rr((110,30,190,300),40,None,col,14)
@@ -112,10 +113,11 @@ def ImageChops_inv(m):
     from PIL import ImageChops;return ImageChops.invert(m)
 def dumbbell(w=520):
     h=int(w*0.62);t=T(w,h);cy=h/2
-    t.rr((120,cy-24,w-120,cy+24),20,SILVER);t.rr((120,cy-24,w-120,cy-6),9,(235,235,240))
+    t.rr((120,cy-24,w-120,cy+24),20,(196,198,206));t.rr((120,cy-24,w-120,cy-6),9,(238,238,244))
+    for kx in range(150,w-140,16):t.line([(kx,cy-22),(kx+8,cy+22)],3,(160,162,170))
     for x0,sgn in ((20,1),(w-20,-1)):
         a=x0;b=x0+sgn*70;c2=x0+sgn*135
-        t.rr((min(a,b),cy-150,max(a,b),cy+150),34,MAROON);t.rr((min(b,c2),cy-110,max(b,c2),cy+110),26,GOLD)
+        t.rr((min(a,b),cy-150,max(a,b),cy+150),34,DMAROON);t.rr((min(b,c2),cy-110,max(b,c2),cy+110),26,(204,170,96))
         t.rr((min(a,b)+10,cy-135,min(a,b)+24,cy+60),7,(255,255,255,120))
     face(t,w/2,cy-80+60,0.9,CHOC)
     return rot(t.done(),-22)
@@ -157,9 +159,8 @@ def bowl(w=440):
     return t.done()
 def apple(w=360):
     t=T(w,w);c=w/2
-    t.ell((28,70,w-28,w-14),fill=(200,60,60));t.ell((c-34,56,c+34,92),fill=(0,0,0,0))
-    t.ell((c-30,60,c+30,96),fill=(200,60,60))
-    t.ell((56,100,110,160),fill=(255,255,255,90))
+    t.ell((28,70,w-28,w-14),fill=(176,46,50));t.ell((c-34,56,c+34,92),fill=(0,0,0,0))
+    t.ell((c-30,60,c+30,96),fill=(176,46,50))
     t.line([(c,78),(c+8,26)],12,CHOC)
     t.poly([(c+12,44),(c+72,12),(c+112,44),(c+62,74)],(96,140,80))
     face(t,c,c+50,1.0,CHOC)
@@ -214,3 +215,23 @@ def sticker(im,spr,cx,cy,scale=1.0,angle=0,border=12,shadow=True):
     white=Image.merge('RGBA',(Image.new('L',(w,h),255),)*3+(Image.fromarray(d),))
     out.alpha_composite(white);out.alpha_composite(L)
     im.alpha_composite(out,(int(cx-w/2),int(cy-h/2)))
+
+def puff(spr,gain=0.9,spec=0.6):
+    a=np.array(spr.split()[3]).astype(np.float32)/255
+    rgb=np.array(spr.convert('RGB')).astype(np.float32)
+    depth=max(3.0,min(spr.size)*0.045)
+    h=cv2.GaussianBlur(a,(0,0),depth)
+    gx=cv2.Sobel(h,cv2.CV_32F,1,0,ksize=3);gy=cv2.Sobel(h,cv2.CV_32F,0,1,ksize=3)
+    sh=gx*0.6+gy*0.8;m=np.abs(sh).max()+1e-6;sh=sh/m
+    shade=sh*gain*70
+    hl=np.clip((sh-0.55)/0.45,0,1)**1.5*spec*255
+    # soft overall top light
+    yy=np.linspace(1,0,spr.size[1])[:,None]*np.ones((1,spr.size[0]),np.float32)
+    top=(yy-0.5)*26
+    out=rgb+(shade+top)[...,None]+hl[...,None]
+    o=Image.fromarray(np.clip(out,0,255).astype(np.uint8)).convert('RGBA');o.putalpha(spr.split()[3]);return o
+_old_sticker=sticker
+def sticker(im,spr,cx,cy,scale=1.0,angle=0,border=12,shadow=True,bevel=True):
+    if scale!=1.0:spr=spr.resize((max(1,int(spr.width*scale)),max(1,int(spr.height*scale))),Image.LANCZOS)
+    if bevel:spr=puff(spr)
+    return _old_sticker(im,spr,cx,cy,1.0,angle,border,shadow)
