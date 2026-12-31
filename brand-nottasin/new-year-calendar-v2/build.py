@@ -15,8 +15,7 @@ def torn(rnd,x0,x1,y0,y1,amp=5):
 def page(num,jan_year=2027):
     img=Image.new('RGBA',(W,H),BG+(255,));d=ImageDraw.Draw(img)
     # header
-    d.text((100,130),"NOTTASIN",font=ImageFont.truetype(F+'jost500.ttf',62),fill=MAROON,anchor='lm')
-    d.text((W-100,130),"NEW YEAR",font=ImageFont.truetype(F+'jost500.ttf',62),fill=MAROON,anchor='rm')
+    if num==1:d.text((W-100,130),"NEW YEAR",font=ImageFont.truetype(F+'jost500.ttf',62),fill=MAROON,anchor='rm')
     d.text((W/2+20,200),"JAN-%d"%jan_year,font=ImageFont.truetype(F+'anton.ttf',250),fill=(225,211,188),anchor='mm')
     rows=[349,962,1664,2363];cols=[749,1504]
     for y in rows:d.line([(0,y),(W,y)],fill=LN,width=3)
@@ -75,8 +74,8 @@ def stars_cluster(img):
     sticker(img,star(SILVER),380,935,0.33,-14,border=8)
 def logo(img):
     lg=Image.open('/home/user/livemap-realesate/brand-nottasin/perfect-bite/NOTTASIN-logo-flat-gold-transparent.png').convert('RGBA');lg=lg.crop(lg.getbbox())
-    a=lg.split()[3];m=Image.new('RGBA',lg.size,MAROON+(255,));m.putalpha(a)
-    lw=300;m=m.resize((lw,int(m.height*lw/m.width)),Image.LANCZOS);img.alpha_composite(m,(100,H-60-m.height))
+    m=lg
+    lw=210;m=m.resize((lw,int(m.height*lw/m.width)),Image.LANCZOS);img.alpha_composite(m,(100,H-60-m.height))
 OUT='/home/user/livemap-realesate/brand-nottasin/new-year-calendar-v2/slides';os.makedirs(OUT,exist_ok=True)
 R=["I’m finally moving on and blocking my ex.","I’m starting my fitness journey from 1st January.","I’ll attend college regularly and study harder.","No more junk food. Only healthy eating!","I’ll complete 10K steps every single day.","Less scrolling, more living. I’m cutting down on screen time!"]
 def st(img,spr,x,y,sc,a=0,**k):
@@ -108,5 +107,6 @@ for n in range(1,8):
     CUR[0]=n;img=page(n);tape(img)
     if n==1:txt(img,True,None)
     else:txt(img,False,R[n-2],"Resolution %02d"%(n-1))
-    decorate(n,img);logo(img)
+    decorate(n,img)
+    if n==1:logo(img)
     o=img.convert('RGB');o.save(f'{OUT}/slide{n}-2160x2700.png');o.resize((1080,1350),Image.LANCZOS).save(f'{OUT}/slide{n}-1080x1350.png')
