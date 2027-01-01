@@ -17,6 +17,17 @@ ww=np.exp(-(d/26.0)**2).astype(np.float32);ww[HOR:]=0
 reflab=cv2.cvtColor(np.clip(refimg,0,255).astype(np.uint8),cv2.COLOR_BGR2LAB).astype(np.float32)
 tgt=reflab.copy();tgt[...,0]=reflab[...,0]+8;tgt[...,1]=131;tgt[...,2]=141
 tgtbgr=cv2.cvtColor(np.clip(tgt,0,255).astype(np.uint8),cv2.COLOR_LAB2BGR).astype(np.float32)
+hs=cv2.cvtColor(im,cv2.COLOR_BGR2HSV)
+bm=((hs[...,1]>95)&(hs[...,2]<200)&((hs[...,0]>=165)|(hs[...,0]<=6))).astype(np.uint8)
+bm=cv2.morphologyEx(bm,cv2.MORPH_OPEN,np.ones((7,7),np.uint8))
+bm=cv2.morphologyEx(bm,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(61,61)))
+cs,_=cv2.findContours(bm,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
+bm2=np.zeros_like(bm)
+for c in cs:
+    if cv2.contourArea(c)>60000:cv2.drawContours(bm2,[c],-1,1,-1)
+bm2=cv2.dilate(bm2,np.ones((9,9),np.uint8))
+cv2.imwrite('/tmp/nb/bowlmask.png',bm2*255)
+ww=ww*(1-cv2.GaussianBlur(bm2.astype(np.float32),(0,0),2))
 out=f+ww[...,None]*(tgtbgr-refimg)
 # ---- table tiles
 hsv=cv2.cvtColor(im,cv2.COLOR_BGR2HSV).astype(np.float32)
@@ -31,16 +42,6 @@ tl=cv2.cvtColor(np.clip(out,0,255).astype(np.uint8),cv2.COLOR_BGR2LAB).astype(np
 tl2=tl.copy();tl2[...,0]=np.clip(tl[...,0]+10,0,255);tl2[...,1]=128.5;tl2[...,2]=140
 tb=cv2.cvtColor(np.clip(tl2,0,255).astype(np.uint8),cv2.COLOR_LAB2BGR).astype(np.float32)
 out=out*(1-tile[...,None])+tb*tile[...,None]
-# ---- salmon shadow patches -> neutral cream shadow
-lb=cv2.cvtColor(np.clip(out,0,255).astype(np.uint8),cv2.COLOR_BGR2LAB).astype(np.float32)
-a_=lb[...,1]-128;b_=lb[...,2]-128
-sal=((a_>13)&(b_<1.4*a_)&(V>120)).astype(np.float32);sal[:HOR+3]=0
-bw=((S>120)&(V<170)&((H>=165)|(H<=8))).astype(np.uint8);bw=cv2.dilate(cv2.morphologyEx(bw,cv2.MORPH_OPEN,np.ones((9,9),np.uint8)),np.ones((25,25),np.uint8))
-sal[bw>0]=0
-sal=cv2.GaussianBlur(sal,(0,0),2.5)
-lb2=lb.copy();lb2[...,1]=128.5;lb2[...,2]=140
-sb=cv2.cvtColor(np.clip(lb2,0,255).astype(np.uint8),cv2.COLOR_LAB2BGR).astype(np.float32)
-out=out*(1-sal[...,None])+sb*sal[...,None]
 # ---- grid lines: long straight thin structures only
 res=np.clip(out,0,255).astype(np.uint8)
 gray=cv2.cvtColor(im,cv2.COLOR_BGR2GRAY)
