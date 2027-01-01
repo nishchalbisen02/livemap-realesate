@@ -1,5 +1,5 @@
 import cv2,numpy as np
-g=cv2.imread('src-v3.jpg');h,w=g.shape[:2]
+g=cv2.imread('src-v4.jpg');h,w=g.shape[:2]
 def blur_norm(img,m,s):
     mm=cv2.GaussianBlur(m,(0,0),s)+1e-4
     return cv2.GaussianBlur(img*m[...,None],(0,0),s)/mm[...,None]
@@ -27,7 +27,7 @@ wm=cv2.warpPerspective(nz,Hf,(w,h))>128
 wm=wm.astype(np.uint8)
 d=np.array([-315,360],np.float32);d/=np.linalg.norm(d);n=(-d[1]*-1, d[0]*-1)
 n=np.array([-0.75,-0.66],np.float32)
-out=paste(wp,wm,(755,595),n,70,out,er=45)
+out=paste(wp,wm,(755,595),n,125,out,er=45)
 out=out.astype(np.uint8)
 # milchocs
 r2=cv2.imread('../pack-originals-website/milchocs-front.jpg')
@@ -38,4 +38,4 @@ nz2=np.full(r2.shape[:2],255,np.uint8)
 wm2=(cv2.warpPerspective(nz2,Hc,(w,h))>128).astype(np.uint8)
 poly=[(0,1235),(190,1225),(300,1190),(450,1200),(446,1545),(440,1640),(260,1588),(0,1508)]
 out=paste(wp2,wm2,(615,1158),np.array([-0.94,-0.33],np.float32),60,out,er=11,poly=poly,feather=7)
-cv2.imwrite('step1.png',out.astype(np.uint8))
+cv2.imwrite('step1_v4.png',out.astype(np.uint8))
