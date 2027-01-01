@@ -61,5 +61,6 @@ lmf=cv2.GaussianBlur(keep.astype(np.float32)/255,(0,0),1.0)*0.75
 lum=gray.astype(np.float32)/np.median(gray[HOR+10:][keep[HOR+10:]>0])
 mc=np.clip(np.array([45,41,145],np.float32)[None,None,:]*np.clip(lum,0.7,1.25)[...,None],0,255)
 out=out*(1-lmf[...,None])+mc*lmf[...,None]
+np.save('/tmp/nb/ww.npy',ww);np.save('/tmp/nb/tile.npy',tile)
 cv2.imwrite('/tmp/nb/linemask.png',keep)
 cv2.imwrite('/tmp/nb/stepR.png',np.clip(out,0,255).astype(np.uint8))
